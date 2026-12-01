@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية TBI التفاعلية | أوديت مستشفى أم درمان العسكري 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js للمؤثرات الصوتية الكلاسيكية مثل برامج الفلاش -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Cairo للعربية و JetBrains Mono للأرقام الطبية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* تخصيص الخطوط والألوان الكلاسيكية لبرامج الفلاش الطبية المتطورة */
+        :root {
+            --flash-navy: #0b192c;
+            --flash-panel: #102542;
+            --flash-teal: #00d2d3;
+            --flash-cyan: #0abde3;
+            --flash-amber: #ff9f43;
+            --flash-red: #ee5253;
+            --flash-green: #10ac84;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top center, #132a4a 0%, #07111f 100%);
+            color: #eef5fc;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* إطار المسرح الكلاسيكي (Flash Stage) */
+        .flash-stage {
+            background: linear-gradient(180deg, rgba(16, 37, 66, 0.92) 0%, rgba(9, 21, 38, 0.97) 100%);
+            border: 2px solid rgba(0, 210, 211, 0.35);
+            box-shadow: 0 0 40px rgba(0, 210, 211, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* أزرار الفلاش اللامعة (Glossy Beveled Buttons) */
+        .flash-btn {
+            background: linear-gradient(180deg, #1e4b7a 0%, #123052 52%, #0c223c 100%);
+            border: 1px solid rgba(0, 210, 211, 0.45);
+            box-shadow: 0 4px 0 #061221, 0 6px 15px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.25);
+            transition: all 0.15s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .flash-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 45%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+        .flash-btn:hover {
+            border-color: #00d2d3;
+            box-shadow: 0 4px 0 #061221, 0 0 18px rgba(0, 210, 211, 0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+            transform: translateY(-1px);
+        }
+        .flash-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #061221, 0 0 10px rgba(0, 210, 211, 0.4);
+        }
+        .flash-btn.active-tab {
+            background: linear-gradient(180deg, #00d2d3 0%, #009798 55%, #006e70 100%);
+            color: #04131d;
+            font-weight: 800;
+            border-color: #7ef9fa;
+            box-shadow: 0 4px 0 #004244, 0 0 22px rgba(0, 210, 211, 0.55);
+        }
+
+        /* شاشة المونيتور الطبي */
+        .med-screen {
+            background: #050f1a;
+            border: 1px solid rgba(0, 210, 211, 0.3);
+            box-shadow: inset 0 0 25px rgba(0, 210, 211, 0.08);
+            background-image: 
+                linear-gradient(rgba(0, 210, 211, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 210, 211, 0.04) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* حركة انتقال المشاهد (Flash Scene Transition) */
+        .scene {
+            display: none;
+            animation: flashFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .scene.active {
+            display: block;
+        }
+
+        @keyframes flashFadeIn {
+            from { opacity: 0; transform: scale(0.98) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* حركة خط تخطيط القلب ECG */
+        .ecg-path {
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: ecgPulse 2.8s linear infinite;
+        }
+        @keyframes ecgPulse {
+            0% { stroke-dashoffset: 600; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        /* حركة شعاع الأشعة المقطعية CT Scanner */
+        .ct-beam {
+            animation: ctScan 2.2s ease-in-out infinite alternate;
+        }
+        @keyframes ctScan {
+            0% { transform: translateY(-28px); opacity: 0.4; }
+            50% { opacity: 0.95; }
+            100% { transform: translateY(28px); opacity: 0.4; }
+        }
+
+        /* نبض الدماغ التفاعلي */
+        .brain-glow {
+            animation: brainPulse 3s ease-in-out infinite;
+        }
+        @keyframes brainPulse {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 210, 211, 0.5)); }
+            50% { filter: drop-shadow(0 0 22px rgba(0, 210, 211, 0.9)); }
+        }
+
+        /* أشرطة التقدم المتحركة */
+        .bar-animate {
+            transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #07111f; }
+        ::-webkit-scrollbar-thumb { background: #1c446e; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00d2d3; }
+
+        /* تنسيق شاشة الدخول الترحيبية (Landing Overlay) */
+        .landing-overlay {
+            background: radial-gradient(circle at top center, rgba(16, 40, 74, 0.98) 0%, rgba(5, 14, 27, 0.99) 100%);
+            backdrop-filter: blur(12px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+        .landing-overlay.hidden-landing {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.03);
+        }
+
+        /* حاوية الشعارات المؤسسية في الهيدر وصفحة الدخول */
+        .logo-pill-light {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(0, 210, 211, 0.5);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .logo-pill-dark {
+            background: #000000;
+            border: 1px solid rgba(0, 210, 211, 0.55);
+            box-shadow: 0 2px 10px rgba(0, 210, 211, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .logo-pill-light:hover, .logo-pill-dark:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 14px rgba(0, 210, 211, 0.45);
+        }
+
+        /* زر الدخول الرئيسي اللامع */
+        .enter-hero-btn {
+            background: linear-gradient(180deg, #00e5e6 0%, #00a8a9 52%, #007476 100%);
+            border: 2px solid #9efcff;
+            box-shadow: 0 6px 0 #004547, 0 12px 30px rgba(0, 210, 211, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            transition: all 0.18s ease;
+        }
+        .enter-hero-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #004547, 0 16px 38px rgba(0, 210, 211, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+        .enter-hero-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #004547, 0 6px 15px rgba(0, 210, 211, 0.4);
+        }
+    </style>
+</head>
+<body class="p-2 sm:p-4 md:p-6 flex flex-col items-center justify-center">
+
+    <!-- ========================================================= -->
+    <!-- صفحة الدخول الترحيبية (Entry Landing Page — TBI Workshop Dec 2026) -->
+    <!-- ========================================================= -->
+    <div id="landingOverlay" class="landing-overlay fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="w-full max-w-4xl flash-stage p-5 sm:p-8 my-auto relative">
+            <!-- شريط الشعارات المؤسسية الأربعة في أعلى صفحة الدخول -->
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 pb-5 border-b border-cyan-500/25">
+                <div class="logo-pill-light rounded-2xl p-1.5 sm:p-2 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center" title="الإدارة العامة للخدمات الطبية">
+                    <img src="1000460656.png" alt="الإدارة العامة للخدمات الطبية" class="max-w-full max-h-full object-contain"
+                         onerror="this.onerror=null;this.src='https://placehold.co/80x80/0b192c/00d2d3?text=MED';">
+                </div>
+                <div class="logo-pill-light rounded-2xl p-1.5 sm:p-2 w-24 h-16 sm:w-28 sm:h-20 flex items-center justify-center" title="ومن أحياها فكأنما أحيا الناس جميعاً">
+                    <img src="1000460657.png" alt="ومن أحياها فكأنما أحيا الناس جميعاً" class="max-w-full max-h-full object-contain"
+                         onerror="this.onerror=null;this.src='https://placehold.co/110x80/0b192c/ff9f43?text=LIFE';">
+                </div>
+                <div class="logo-pill-light rounded-2xl p-1.5 sm:p-2 w-20 h-16 sm:w-24 sm:h-20 flex items-center justify-center" title="SELS - Sudanese Emergency Life Support">
+                    <img src="1000460660.png" alt="SELS" class="max-w-full max-h-full object-contain"
+                         onerror="this.onerror=null;this.src='https://placehold.co/96x80/0b192c/10ac84?text=SELS';">
+                </div>
+                <div class="logo-pill-dark rounded-2xl p-1.5 sm:p-2 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center" title="CPD - Continuing Professional Development">
+                    <img src="1000460630.png" alt="CPD" class="max-w-full max-h-full object-contain"
+                         onerror="this.onerror=null;this.src='https://placehold.co/80x80/000000/00d2d3?text=CPD';">
+                </div>
+            </div>
+
+            <!-- شارة الإصدار والعنوان الرئيسي -->
+            <div class="text-center mt-5 space-y-2.5">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-300 text-xs sm:text-sm font-bold">
+                    <span>✨</span>
+                    <span>إصدار خاص ضمن ورشة عمل إصابات الدماغ الرضّية — ديسمبر 2026</span>
+                    <span class="hidden sm:inline text-cyan-300/70">|</span>
+                    <span class="font-mono-tech text-cyan-200 text-[11px] sm:text-xs">Released as part of TBI Workshop • December 2026</span>
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-white leading-snug pt-1">
+                    أكاديمية إدارة إصابات الرأس <span class="text-cyan-300 font-mono-tech">TBI</span> التفاعلية
+                </h1>
+                <p class="text-xs sm:text-sm text-cyan-200/90 font-semibold">
+                    مستشفى أم درمان العسكري للطوارئ • النتائج الفعلية للدورة الأولى (<span class="font-mono-tech text-amber-300">n = 67</span>) وفق معيار <span class="font-mono-tech text-emerald-300">NICE NG232 (2023)</span>
+                </p>
+            </div>
+
+            <!-- شرح ماهية الأداة وكيفية استخدامها -->
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-4">
+                <!-- ما هي هذه الأداة؟ -->
+                <div class="md:col-span-5 med-screen rounded-2xl p-4 text-right flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-cyan-300 mb-2 flex items-center gap-2">
+                            <span>💡</span> ما هي هذه الأداة؟
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            منصة تعليمية وتدريبية تفاعلية صُممت لدعم أطباء وكوادر الطوارئ في إتقان التقييم والتدبير المبكر لإصابات الرأس (<span class="font-mono-tech text-cyan-300">TBI</span>) بناءً على إرشادات <span class="font-mono-tech text-amber-300">NICE NG232</span>، مع استعراض النتائج الفعلية لأوديت الدورة الأولى (<span class="font-mono-tech text-emerald-300">n=67</span>) ومقارنتها بالمعايير الدولية.
+                        </p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-cyan-500/20 text-[11px] text-emerald-300 font-semibold">
+                        🎯 الهدف: سد فجوة القرارات الحساسة للوقت (CT 1h/8h، مضادات التخثر، TXA) وتعزيز سلامة المرضى.
+                    </div>
+                </div>
+
+                <!-- كيف تستخدم الأداة؟ (4 خطوات) -->
+                <div class="md:col-span-7 med-screen rounded-2xl p-4 text-right">
+                    <h2 class="text-sm sm:text-base font-extrabold text-emerald-300 mb-2.5 flex items-center gap-2">
+                        <span>🧭</span> كيفية استخدام البرنامج التفاعلي
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <div class="bg-slate-900/85 rounded-xl p-2.5 border border-cyan-500/25">
+                            <div class="font-extrabold text-cyan-300 mb-0.5">1. مختبر الـ Management 🧠</div>
+                            <div class="text-slate-300">استخدم حاسبة <span class="font-mono-tech">GCS</span> التفاعلية ومحرك قرار الأشعة المقطعية (قاعدة الساعة الواحدة و 8 ساعات).</div>
+                        </div>
+                        <div class="bg-slate-900/85 rounded-xl p-2.5 border border-rose-500/25">
+                            <div class="font-extrabold text-rose-300 mb-0.5">2. محاكي الطوارئ 🚑</div>
+                            <div class="text-slate-300">اختبر سرعة ودقة قراراتك السريرية في حالة طوارئ حقيقية من 4 مراحل تفاعلية.</div>
+                        </div>
+                        <div class="bg-slate-900/85 rounded-xl p-2.5 border border-amber-500/25">
+                            <div class="font-extrabold text-amber-300 mb-0.5">3. نتائج الأوديت الفعلية 📊</div>
+                            <div class="text-slate-300">استعرض أرقام الدورة الأولى الحقيقية (<span class="font-mono-tech">n=67</span>) ومقارنتها بمعيار <span class="font-mono-tech">US Level-1</span>.</div>
+                        </div>
+                        <div class="bg-slate-900/85 rounded-xl p-2.5 border border-emerald-500/25">
+                            <div class="font-extrabold text-emerald-300 mb-0.5">4. توصيات الدورة الثانية 🎯</div>
+                            <div class="text-slate-300">تصفح أهداف الدورة الثانية القابلة للقياس والقواعد الذهبية لمنع الإصابة الثانوية.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر الدخول الرئيسي وخيار "إظهار لمرة واحدة فقط" -->
+            <div class="mt-6 flex flex-col items-center gap-3.5">
+                <button onclick="enterAcademy()" class="enter-hero-btn w-full sm:w-auto min-w-[260px] px-8 py-3.5 rounded-2xl text-[#03131c] font-black text-base sm:text-lg flex items-center justify-center gap-3 cursor-pointer">
+                    <span>🚀</span>
+                    <span>دخول إلى الأكاديمية التفاعلية</span>
+                    <span class="font-mono-tech text-xs bg-[#03131c]/20 px-2 py-0.5 rounded-lg">ENTER</span>
+                </button>
+
+                <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-300 hover:text-white cursor-pointer select-none">
+                    <input type="checkbox" id="dontShowLandingAgain" class="w-4 h-4 accent-cyan-400 rounded cursor-pointer">
+                    <span>عدم إظهار صفحة الدخول مرة أخرى في المرات القادمة (إظهار لمرة واحدة فقط)</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- الإطار الرئيسي للبرنامج (Flash Player Shell) -->
+    <div class="w-full max-w-6xl flash-stage">
+
+        <!-- الشريط العلوي (Top Flash Header Bar) -->
+        <header class="bg-gradient-to-l from-[#071526] via-[#0e2644] to-[#071526] border-b border-cyan-500/30 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- الجانب الأيمن: الأيقونة والعنوان -->
+            <div class="flex items-center gap-3">
+                <!-- شعار طبي متحرك -->
+                <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center shadow-inner relative flex-shrink-0">
+                    <svg class="w-7 h-7 text-cyan-300 brain-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
+                        <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
+                    </svg>
+                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full animate-ping"></span>
+                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full"></span>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg md:text-xl font-extrabold text-white tracking-wide leading-tight">
+                        أكاديمية إدارة إصابات الرأس <span class="text-cyan-400 font-mono-tech">TBI</span> التفاعلية
+                    </h1>
+                    <p class="text-xs text-cyan-200/80">
+                        مستشفى أم درمان العسكري • الدورة الأولى (<span class="font-mono-tech text-emerald-300 font-bold">n=67</span>) • معيار <span class="font-mono-tech font-bold text-amber-300">NICE NG232</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- الجانب الأيسر (مكان الشعارات المقترح + أزرار التحكم) -->
+            <div class="flex flex-wrap items-center justify-end gap-2.5 mr-auto">
+                <!-- شريط الشعارات المؤسسية الأربعة في المكان المقترح أعلى اليسار -->
+                <div class="flex items-center gap-1.5 sm:gap-2 px-2 py-1.5 rounded-2xl bg-slate-950/70 border border-cyan-500/35 shadow-inner">
+                    <div class="logo-pill-light rounded-xl p-1 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center" title="الإدارة العامة للخدمات الطبية">
+                        <img src="1000460656.png" alt="الإدارة العامة للخدمات الطبية" class="max-w-full max-h-full object-contain"
+                             onerror="this.onerror=null;this.src='https://placehold.co/44x44/0b192c/00d2d3?text=MED';">
+                    </div>
+                    <div class="logo-pill-light rounded-xl p-1 w-12 h-9 sm:w-14 sm:h-11 flex items-center justify-center" title="ومن أحياها فكأنما أحيا الناس جميعاً">
+                        <img src="1000460657.png" alt="ومن أحياها" class="max-w-full max-h-full object-contain"
+                             onerror="this.onerror=null;this.src='https://placehold.co/56x44/0b192c/ff9f43?text=LIFE';">
+                    </div>
+                    <div class="logo-pill-light rounded-xl p-1 w-10 h-9 sm:w-12 sm:h-11 flex items-center justify-center" title="SELS">
+                        <img src="1000460660.png" alt="SELS" class="max-w-full max-h-full object-contain"
+                             onerror="this.onerror=null;this.src='https://placehold.co/48x44/0b192c/10ac84?text=SELS';">
+                    </div>
+                    <div class="logo-pill-dark rounded-xl p-1 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center" title="CPD">
+                        <img src="1000460630.png" alt="CPD" class="max-w-full max-h-full object-contain"
+                             onerror="this.onerror=null;this.src='https://placehold.co/44x44/000000/00d2d3?text=CPD';">
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم بالصوت وإعادة عرض صفحة الدخول -->
+                <div class="flex items-center gap-1.5">
+                    <button onclick="openLandingPage()" class="flash-btn px-2.5 py-2 rounded-xl text-xs font-bold text-amber-200 flex items-center gap-1" title="عرض الصفحة الترحيبية ودليل الاستخدام">
+                        <span>ℹ️</span>
+                        <span class="hidden md:inline">عن الأداة</span>
+                    </button>
+                    <button id="soundToggleBtn" onclick="toggleSound()" class="flash-btn px-2.5 py-2 rounded-xl text-xs font-bold text-cyan-100 flex items-center gap-1" title="تشغيل/إيقاف المؤثرات الصوتية">
+                        <span id="soundIcon">🔊</span>
+                        <span id="soundText" class="hidden md:inline">الصوت: مفعل</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- شريط التنقل بين المشاهد (Flash Scene Navigation Bar) -->
+        <nav class="bg-[#09182b] border-b border-cyan-500/20 px-3 py-2.5 flex flex-wrap justify-center gap-2">
+            <button onclick="switchScene('scene-home', this)" class="nav-tab flash-btn active-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                <span>🏠</span> <span>الرئيسية</span>
+            </button>
+            <button onclick="switchScene('scene-manage', this)" class="nav-tab flash-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                <span>🧠</span> <span>تعليم الـ Management</span>
+            </button>
+            <button onclick="switchScene('scene-sim', this)" class="nav-tab flash-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                <span>🚑</span> <span>محاكي الطوارئ (Case)</span>
+            </button>
+            <button onclick="switchScene('scene-audit', this)" class="nav-tab flash-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                <span>📊</span> <span>نتائج الأوديت الفعلية (n=67)</span>
+            </button>
+            <button onclick="switchScene('scene-rec', this)" class="nav-tab flash-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                <span>🎯</span> <span>التوصيات والنقاط الذهبية</span>
+            </button>
+        </nav>
+
+        <!-- منطقة عرض المشاهد (Main Stage Content) -->
+        <main class="p-4 sm:p-6 min-h-[560px]">
+
+            <!-- ========================================================= -->
+            <!-- المشهد 1: الشاشة الرئيسية (Flash Splash Hub) -->
+            <!-- ========================================================= -->
+            <section id="scene-home" class="scene active">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- القسم الترحيبي والشاشة الرسومية -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-bold">
+                            <span>⚡</span> برنامج تعليمي وتقييمي تفاعلي — Omdurman Military Emergency Hospital (n = 67)
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-white leading-snug">
+                            إتقان التعامل المبكر مع إصابات الدماغ الرضّية
+                            <span class="text-transparent bg-clip-text bg-gradient-to-l from-cyan-300 to-emerald-300">Traumatic Brain Injury</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            مرحباً بك في البرنامج التفاعلي لتقييم المعرفة والمواقف والممارسات (<span class="font-mono-tech text-cyan-300">KAP Audit — Cycle One</span>) وفق إرشادات <span class="font-mono-tech font-bold text-amber-300">NICE NG232 (2023)</span>. استكشف البروتوكول السريري، جرّب محاكي الطوارئ، وتصفح النتائج الفعلية لـ 67 طبيباً مقارنةً بمستشفيات الصدمات الأمريكية الكبرى (<span class="font-mono-tech text-emerald-300">US Level-1 Trauma Centers</span>).
+                        </p>
+
+                        <!-- بطاقات الدخول السريع للأقسام -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <button onclick="goToTab('scene-manage', 1)" class="flash-btn p-4 rounded-2xl text-right flex items-start gap-3">
+                                <div class="text-2xl bg-cyan-500/20 p-2 rounded-xl border border-cyan-400/30">🧠</div>
+                                <div>
+                                    <div class="font-extrabold text-white text-sm sm:text-base">دليل الـ Management التفاعلي</div>
+                                    <div class="text-xs text-cyan-200/80 mt-0.5">حاسبة GCS + قرار CT خلال ساعة/8 ساعات</div>
+                                </div>
+                            </button>
+                            <button onclick="goToTab('scene-sim', 2)" class="flash-btn p-4 rounded-2xl text-right flex items-start gap-3">
+                                <div class="text-2xl bg-rose-500/20 p-2 rounded-xl border border-rose-400/30">🚑</div>
+                                <div>
+                                    <div class="font-extrabold text-white text-sm sm:text-base">محاكي غرفة الطوارئ</div>
+                                    <div class="text-xs text-cyan-200/80 mt-0.5">اختبر قراراتك السريرية في حالة حقيقية</div>
+                                </div>
+                            </button>
+                            <button onclick="goToTab('scene-audit', 3)" class="flash-btn p-4 rounded-2xl text-right flex items-start gap-3">
+                                <div class="text-2xl bg-amber-500/20 p-2 rounded-xl border border-amber-400/30">📊</div>
+                                <div>
+                                    <div class="font-extrabold text-white text-sm sm:text-base">نتائج الأوديت الفعلية (n=67)</div>
+                                    <div class="text-xs text-cyan-200/80 mt-0.5">متوسط المعرفة 78.3% + تحليل الفجوات والمعوقات</div>
+                                </div>
+                            </button>
+                            <button onclick="goToTab('scene-rec', 4)" class="flash-btn p-4 rounded-2xl text-right flex items-start gap-3">
+                                <div class="text-2xl bg-emerald-500/20 p-2 rounded-xl border border-emerald-400/30">🎯</div>
+                                <div>
+                                    <div class="font-extrabold text-white text-sm sm:text-base">التوصيات وخطة الدورة الثانية</div>
+                                    <div class="text-xs text-cyan-200/80 mt-0.5">أهداف الدورة الثانية (HQIP) وعلامات الخطر</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- مونيتور تفاعلي برسوم فلاش متحركة -->
+                    <div class="lg:col-span-5">
+                        <div class="med-screen rounded-2xl p-5 relative overflow-hidden">
+                            <div class="flex justify-between items-center text-xs font-mono-tech text-cyan-400 mb-3 border-b border-cyan-500/20 pb-2">
+                                <span>NEURO-MONITOR // LIVE</span>
+                                <span class="text-emerald-400">NICE NG232 READY</span>
+                            </div>
+
+                            <!-- رسمة الدماغ مع شعاع CT متحرك -->
+                            <div class="relative flex items-center justify-center h-52 my-2">
+                                <div class="absolute w-44 h-44 rounded-full border border-cyan-500/20 animate-spin" style="animation-duration: 18s;"></div>
+                                <div class="absolute w-36 h-36 rounded-full border border-dashed border-cyan-400/30 animate-spin" style="animation-duration: 12s; animation-direction: reverse;"></div>
+
+                                <svg class="w-36 h-36 text-cyan-300 brain-glow z-10" viewBox="0 0 100 100" fill="none">
+                                    <path d="M50 14C34 14 22 25 22 40C22 47 25 53 29 58C26 62 25 68 28 73C32 79 40 82 47 80V14H50Z" fill="rgba(0,210,211,0.12)" stroke="#00d2d3" stroke-width="2.2"/>
+                                    <path d="M50 14C66 14 78 25 78 40C78 47 75 53 71 58C74 62 75 68 72 73C68 79 60 82 53 80V14H50Z" fill="rgba(16,172,132,0.12)" stroke="#10ac84" stroke-width="2.2"/>
+                                    <path d="M32 32C37 32 40 36 38 41M29 48C35 46 41 49 41 55M34 66C39 64 43 67 43 72" stroke="#00d2d3" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M68 32C63 32 60 36 62 41M71 48C65 46 59 49 59 55M66 66C61 64 57 67 57 72" stroke="#10ac84" stroke-width="1.8" stroke-linecap="round"/>
+                                    <circle cx="64" cy="36" r="4" fill="#ff9f43">
+                                        <animate attributeName="r" values="3;6;3" dur="1.5s" repeatCount="indefinite"/>
+                                        <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+                                    </circle>
+                                </svg>
+
+                                <div class="ct-beam absolute w-48 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_15px_#00d2d3] z-20"></div>
+                            </div>
+
+                            <!-- خط ECG متحرك -->
+                            <div class="mt-2 border-t border-cyan-500/20 pt-3">
+                                <svg class="w-full h-10" viewBox="0 0 300 40" preserveAspectRatio="none">
+                                    <path class="ecg-path" d="M0,22 L45,22 L55,22 L62,8 L70,35 L78,18 L85,22 L140,22 L150,22 L157,6 L165,36 L173,16 L180,22 L240,22 L250,22 L257,9 L265,34 L273,19 L280,22 L300,22" fill="none" stroke="#10ac84" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <div class="grid grid-cols-3 gap-2 text-center font-mono-tech text-xs mt-1">
+                                    <div class="bg-slate-900/90 rounded-lg py-1.5 border border-emerald-500/30">
+                                        <div class="text-slate-400 text-[10px]">TXA (GCS≤12)</div>
+                                        <div class="text-emerald-400 font-bold">&le; 2 HRS</div>
+                                    </div>
+                                    <div class="bg-slate-900/90 rounded-lg py-1.5 border border-amber-500/30">
+                                        <div class="text-slate-400 text-[10px]">CT URGENT</div>
+                                        <div class="text-amber-400 font-bold">&le; 1 HR</div>
+                                    </div>
+                                    <div class="bg-slate-900/90 rounded-lg py-1.5 border border-cyan-500/30">
+                                        <div class="text-slate-400 text-[10px]">ED TRIAGE</div>
+                                        <div class="text-cyan-400 font-bold">&le; 15 MIN</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- المشهد 2: تعليم الـ Management التفاعلي (NICE NG232) -->
+            <!-- ========================================================= -->
+            <section id="scene-manage" class="scene">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-cyan-300">🧠 مختبر إدارة TBI التفاعلي (NICE NG232)</h2>
+                        <p class="text-xs sm:text-sm text-slate-300">اضغط على الأزرار التفاعلية لحساب مقياس غلاسكو وتحديد أولوية الأشعة المقطعية وحمض الترانيكساميك فوراً</p>
+                    </div>
+                    <div class="flex gap-1.5 flex-wrap">
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-bold">A: Airway + C-Spine</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-bold">B: SpO2 &ge;94%</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold">C: TXA &le;2h (GCS&le;12)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold">D: GCS &amp; Pupils</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- الأداة 1: حاسبة GCS التفاعلية -->
+                    <div class="lg:col-span-6 med-screen rounded-2xl p-4 sm:p-5">
+                        <div class="flex justify-between items-center mb-3 border-b border-cyan-500/25 pb-2">
+                            <h3 class="font-bold text-white text-base">1. حاسبة مقياس غلاسكو (Interactive GCS)</h3>
+                            <span id="gcsBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50">Mild TBI (15/15)</span>
+                        </div>
+
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <!-- فتح العين Eye -->
+                            <div>
+                                <label class="text-cyan-300 font-bold block mb-1.5">👁️ فتح العين (Eye Opening - E)</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                                    <button onclick="setGCS('E', 4, this)" class="gcs-btn-E flash-btn active-tab py-2 px-2 rounded-lg text-center">4: تلقائي</button>
+                                    <button onclick="setGCS('E', 3, this)" class="gcs-btn-E flash-btn py-2 px-2 rounded-lg text-center">3: للصوت</button>
+                                    <button onclick="setGCS('E', 2, this)" class="gcs-btn-E flash-btn py-2 px-2 rounded-lg text-center">2: للألم</button>
+                                    <button onclick="setGCS('E', 1, this)" class="gcs-btn-E flash-btn py-2 px-2 rounded-lg text-center">1: لا يوجد</button>
+                                </div>
+                            </div>
+
+                            <!-- الاستجابة الكلامية Verbal -->
+                            <div>
+                                <label class="text-cyan-300 font-bold block mb-1.5">🗣️ الاستجابة الكلامية (Verbal - V)</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                                    <button onclick="setGCS('V', 5, this)" class="gcs-btn-V flash-btn active-tab py-2 px-1 rounded-lg text-center">5: مدرك</button>
+                                    <button onclick="setGCS('V', 4, this)" class="gcs-btn-V flash-btn py-2 px-1 rounded-lg text-center">4: مشوش</button>
+                                    <button onclick="setGCS('V', 3, this)" class="gcs-btn-V flash-btn py-2 px-1 rounded-lg text-center">3: كلمات</button>
+                                    <button onclick="setGCS('V', 2, this)" class="gcs-btn-V flash-btn py-2 px-1 rounded-lg text-center">2: أصوات</button>
+                                    <button onclick="setGCS('V', 1, this)" class="gcs-btn-V flash-btn py-2 px-1 rounded-lg text-center">1: لا يوجد</button>
+                                </div>
+                            </div>
+
+                            <!-- الاستجابة الحركية Motor -->
+                            <div>
+                                <label class="text-cyan-300 font-bold block mb-1.5">💪 الاستجابة الحركية (Motor - M)</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                                    <button onclick="setGCS('M', 6, this)" class="gcs-btn-M flash-btn active-tab py-2 px-2 rounded-lg text-center">6: يطيع الأوامر</button>
+                                    <button onclick="setGCS('M', 5, this)" class="gcs-btn-M flash-btn py-2 px-2 rounded-lg text-center">5: يحدد الألم</button>
+                                    <button onclick="setGCS('M', 4, this)" class="gcs-btn-M flash-btn py-2 px-2 rounded-lg text-center">4: يسحب للألم</button>
+                                    <button onclick="setGCS('M', 3, this)" class="gcs-btn-M flash-btn py-2 px-2 rounded-lg text-center">3: ثني غير طبيعي</button>
+                                    <button onclick="setGCS('M', 2, this)" class="gcs-btn-M flash-btn py-2 px-2 rounded-lg text-center">2: بسط غير طبيعي</button>
+                                    <button onclick="setGCS('M', 1, this)" class="gcs-btn-M flash-btn py-2 px-2 rounded-lg text-center">1: لا استجابة</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- شاشة النتيجة السريرية لـ GCS -->
+                        <div id="gcsResultBox" class="mt-4 p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40 flex items-center gap-4">
+                            <div class="text-center px-3 py-2 rounded-xl bg-slate-900 border border-emerald-400/50 min-w-[78px]">
+                                <div class="text-[10px] text-slate-400 font-mono-tech">TOTAL</div>
+                                <div id="gcsScoreDisplay" class="text-3xl font-black font-mono-tech text-emerald-400">15</div>
+                            </div>
+                            <div class="text-xs sm:text-sm">
+                                <div id="gcsActionTitle" class="font-extrabold text-emerald-300">إصابة خفيفة (Mild TBI: 13-15)</div>
+                                <p id="gcsActionDesc" class="text-slate-300 mt-0.5 leading-relaxed">
+                                    افحص عوامل الخطورة حسب NICE NG232 لتحديد الحاجة لـ CT، مع مراقبة عصبية منتظمة وإعطاء تعليمات الخروج (Red Flags) إن لم توجد خطورة.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الأداة 2: محرك قرار الأشعة المقطعية CT Head (NICE NG232) -->
+                    <div class="lg:col-span-6 med-screen rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3 border-b border-cyan-500/25 pb-2">
+                                <h3 class="font-bold text-white text-base">2. محرك قرار الأشعة المقطعية (CT Head Rules)</h3>
+                                <button onclick="resetCTChecks()" class="text-xs text-cyan-300 hover:text-white underline">إعادة ضبط</button>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-3">اختر العلامات السريرية الموجودة لدى المريض لتفعيل القرار الزمني:</p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                <!-- مؤشرات الساعة الواحدة (1 Hour) -->
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-rose-400/60 cursor-pointer transition">
+                                    <input type="checkbox" class="ct-1hr accent-rose-500 w-4 h-4" onchange="evaluateCT()">
+                                    <span>GCS &le; 12 عند التقييم الأولي (أو &lt; 15 بعد ساعتين)</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-rose-400/60 cursor-pointer transition">
+                                    <input type="checkbox" class="ct-1hr accent-rose-500 w-4 h-4" onchange="evaluateCT()">
+                                    <span>اشتباه كسر جمجمة مفتوح أو منخسف (Depressed)</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-rose-400/60 cursor-pointer transition">
+                                    <input type="checkbox" class="ct-1hr accent-rose-500 w-4 h-4" onchange="evaluateCT()">
+                                    <span>علامات كسر قاعدة الجمجمة (Raccoon/Battle/CSF)</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-rose-400/60 cursor-pointer transition">
+                                    <input type="checkbox" class="ct-1hr accent-rose-500 w-4 h-4" onchange="evaluateCT()">
+                                    <span>تشنجات ما بعد الصدمة أو عجز عصبي بؤري (Focal Deficit)</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-rose-400/60 cursor-pointer transition">
+                                    <input type="checkbox" class="ct-1hr accent-rose-500 w-4 h-4" onchange="evaluateCT()">
+                                    <span>مضادات تخثر وحضر بعد &gt; 8 ساعات من الإصابة (NG232 1.5.13)</span>
+                                </label>
+                                <!-- مؤشرات الـ 8 ساعات (8 Hours) -->
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-amber-400/60 cursor-pointer transition">
+                                    <input type="checkbox" class="ct-8hr accent-amber-500 w-4 h-4" onchange="evaluateCT()">
+                                    <span>يستخدم مسيلات دم (عدا الأسبرين منفرداً) وحضر خلال &le; 8 ساعات</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-amber-400/60 cursor-pointer transition">
+                                    <input type="checkbox" class="ct-8hr accent-amber-500 w-4 h-4" onchange="evaluateCT()">
+                                    <span>فقدان وعي/ذاكرة + عمر &ge; 65 سنة (فجوة Q8!)</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-amber-400/60 cursor-pointer transition">
+                                    <input type="checkbox" class="ct-8hr accent-amber-500 w-4 h-4" onchange="evaluateCT()">
+                                    <span>فقدان وعي/ذاكرة + آلية خطيرة أو تقيؤ &gt; مرة أو اضطراب تخثر</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- شاشة نتيجة قرار CT -->
+                        <div id="ctDecisionBanner" class="mt-4 p-4 rounded-xl bg-slate-900/90 border-2 border-cyan-500/40 flex items-center justify-between gap-3 transition-all">
+                            <div>
+                                <div id="ctDecisionTitle" class="font-extrabold text-cyan-300 text-sm sm:text-base">✅ لا توجد مؤشرات فورية لـ CT</div>
+                                <div id="ctDecisionSub" class="text-xs text-slate-300 mt-0.5">راقب المريض وأعطه بطاقة التحذيرات المكتوبة (Head Injury Advice) عند الخروج.</div>
+                            </div>
+                            <div id="ctClockBadge" class="font-mono-tech font-black text-lg px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 whitespace-nowrap">
+                                OBS
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- المشهد 3: محاكي الطوارئ التفاعلي (ER Case Flash Game) -->
+            <!-- ========================================================= -->
+            <section id="scene-sim" class="scene">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-amber-300">🚑 محاكي غرفة الطوارئ: إنقاذ مريض TBI</h2>
+                            <p class="text-xs sm:text-sm text-slate-300">أنت الطبيب المناوب في طوارئ مستشفى أم درمان العسكري. اتخذ القرار الصحيح في كل مرحلة!</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-cyan-500/40 font-mono-tech text-sm">
+                                SCORE: <span id="simScore" class="text-emerald-400 font-bold">0</span> / 400
+                            </div>
+                            <button onclick="resetSim()" class="flash-btn px-3 py-1.5 rounded-xl text-xs font-bold">🔄 إعادة المحاكاة</button>
+                        </div>
+                    </div>
+
+                    <!-- شريط المريض الحيوي -->
+                    <div class="med-screen rounded-2xl p-4 mb-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                        <div class="bg-slate-900/80 rounded-xl p-2 border border-slate-700">
+                            <div class="text-[11px] text-slate-400">المريض</div>
+                            <div class="font-bold text-white text-sm">ذكر 28 سنة (حادث حركة)</div>
+                        </div>
+                        <div class="bg-slate-900/80 rounded-xl p-2 border border-rose-500/40">
+                            <div class="text-[11px] text-slate-400">GCS الحالي</div>
+                            <div id="simVitalsGCS" class="font-mono-tech font-bold text-amber-400 text-base">11/15 (E3 V3 M5)</div>
+                        </div>
+                        <div class="bg-slate-900/80 rounded-xl p-2 border border-cyan-500/40">
+                            <div class="text-[11px] text-slate-400">الأكسجين SpO2</div>
+                            <div id="simVitalsSpO2" class="font-mono-tech font-bold text-rose-400 text-base">88% ⚠️</div>
+                        </div>
+                        <div class="bg-slate-900/80 rounded-xl p-2 border border-emerald-500/40">
+                            <div class="text-[11px] text-slate-400">الضغط BP</div>
+                            <div id="simVitalsBP" class="font-mono-tech font-bold text-emerald-400 text-base">105/65 mmHg</div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة السؤال التفاعلي -->
+                    <div id="simCard" class="bg-[#0c1f38] border-2 border-cyan-500/35 rounded-2xl p-5 sm:p-6 shadow-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <span id="simStepBadge" class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold border border-cyan-400/30">المرحلة 1 من 4</span>
+                            <div class="w-32 sm:w-48 h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="simProgressBar" class="h-full bg-gradient-to-l from-cyan-400 to-emerald-400 transition-all duration-500" style="width: 25%;"></div>
+                            </div>
+                        </div>
+
+                        <h3 id="simQuestion" class="text-base sm:text-lg font-extrabold text-white mb-4 leading-relaxed">
+                            وصل المريض للتو بسيارة إسعاف بعد حادث دراجة نارية، الأكسجين 88%، وهناك جرح بالرأس وتقيؤ مرتين. ما هي أول خطوة فورية تقوم بها؟
+                        </h3>
+
+                        <div id="simOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- تُملأ ديناميكياً عبر JS -->
+                        </div>
+
+                        <!-- صندوق التغذية الراجعة -->
+                        <div id="simFeedback" class="hidden mt-4 p-4 rounded-xl border text-sm leading-relaxed"></div>
+
+                        <div class="mt-4 flex justify-end">
+                            <button id="simNextBtn" onclick="nextSimStep()" class="hidden flash-btn active-tab px-5 py-2.5 rounded-xl text-sm font-extrabold">
+                                الانتقال للمرحلة التالية ⬅️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- المشهد 4: نتائج الأوديت الفعلية (Cycle One, n=67) والمقارنة الدولية -->
+            <!-- ========================================================= -->
+            <section id="scene-audit" class="scene">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold mb-1">
+                            <span>✅</span> بيانات الدورة الأولى الفعلية (27 أغسطس – 25 أكتوبر 2026 • n = 67 طبيباً • معدل استجابة 52.8%)
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-cyan-300">📊 نتائج التدقيق السريري الفعلية والمقارنة الدولية</h2>
+                        <p class="text-xs sm:text-sm text-slate-300">
+                            مقارنة نتائج مستشفى أم درمان العسكري للطوارئ (<span class="font-mono-tech text-cyan-300">n=67</span>) مع معايير <span class="font-mono-tech text-emerald-300">NICE NG232 / US Level-1 Trauma Center</span>
+                        </p>
+                    </div>
+                    <button onclick="toggleEditor()" class="flash-btn px-3.5 py-2 rounded-xl text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                        <span>⚙️</span> <span>محاكاة تحسن الدورة الثانية</span>
+                    </button>
+                </div>
+
+                <!-- شريط ملخص العينة الفعلية (n = 67) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4 text-center text-xs">
+                    <div class="bg-slate-900/90 border border-cyan-500/30 rounded-xl p-2.5">
+                        <div class="text-slate-400 text-[11px]">نواب الطوارئ (EM Reg)</div>
+                        <div class="font-mono-tech font-extrabold text-cyan-300 text-base">35 (52.2%)</div>
+                        <div class="text-[10px] text-emerald-300">استجابة 70.0%</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-2.5">
+                        <div class="text-slate-400 text-[11px]">الأطباء العموميين (MO)</div>
+                        <div class="font-mono-tech font-extrabold text-amber-300 text-base">28 (41.8%)</div>
+                        <div class="text-[10px] text-rose-300">استجابة 36.4% فقط</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-rose-500/30 rounded-xl p-2.5">
+                        <div class="text-slate-400 text-[11px]">تدريب سابق على NG232</div>
+                        <div class="font-mono-tech font-extrabold text-rose-400 text-base">4.5% فقط</div>
+                        <div class="text-[10px] text-slate-300">3 أطباء من أصل 67</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-emerald-500/30 rounded-xl p-2.5">
+                        <div class="text-slate-400 text-[11px]">الأساسيات vs الحدود الزمنية</div>
+                        <div class="font-mono-tech font-extrabold text-emerald-300 text-base">96% vs 63%</div>
+                        <div class="text-[10px] text-amber-200">فجوة جوهرية في التوقيت!</div>
+                    </div>
+                </div>
+
+                <!-- لوحة محاكاة الدورة الثانية / تعديل القيم -->
+                <div id="auditEditorPanel" class="hidden mb-5 p-4 rounded-2xl bg-slate-900/95 border border-amber-400/50">
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                        <span class="text-xs sm:text-sm font-bold text-amber-300">🛠️ محاكاة تحسن أرقام الدورة الثانية (القيم الحالية هي الأرقام الفعلية للدورة الأولى n=67)</span>
+                        <button onclick="resetAuditDefaults()" class="text-xs text-cyan-300 underline font-bold">استعادة القيم الفعلية (Cycle One)</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <div>
+                            <label class="block text-slate-300 mb-1">متوسط المعرفة (Mean Knowledge): <b id="val-k" class="text-cyan-300">78.3%</b></label>
+                            <input type="range" min="10" max="100" step="0.1" value="78.3" oninput="updateAuditMetric('k', this.value)" class="w-full accent-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">الموقف الإيجابي (Attitude 3.75/5): <b id="val-att" class="text-emerald-300">74.9%</b></label>
+                            <input type="range" min="10" max="100" step="0.1" value="74.9" oninput="updateAuditMetric('att', this.value)" class="w-full accent-emerald-400">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">استجابة الممارسة (Practice P1): <b id="val-prac" class="text-amber-300">68.7%</b></label>
+                            <input type="range" min="10" max="100" step="0.1" value="68.7" oninput="updateAuditMetric('prac', this.value)" class="w-full accent-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">أشعة 8 ساعات لعمر &ge;65 (Q8): <b id="val-q8" class="text-rose-300">41.8%</b></label>
+                            <input type="range" min="10" max="100" step="0.1" value="41.8" oninput="updateAuditMetric('q8', this.value)" class="w-full accent-rose-400">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">مسار مضادات التخثر (Q9): <b id="val-q9" class="text-rose-300">43.3%</b></label>
+                            <input type="range" min="10" max="100" step="0.1" value="43.3" oninput="updateAuditMetric('q9', this.value)" class="w-full accent-rose-400">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">إعطاء TXA لـ GCS&le;12 (Q10): <b id="val-q10" class="text-amber-300">52.2%</b></label>
+                            <input type="range" min="10" max="100" step="0.1" value="52.2" oninput="updateAuditMetric('q10', this.value)" class="w-full accent-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">تقييم الطوارئ &le;15 دقيقة (Q13): <b id="val-q13" class="text-cyan-300">71.6%</b></label>
+                            <input type="range" min="10" max="100" step="0.1" value="71.6" oninput="updateAuditMetric('q13', this.value)" class="w-full accent-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">استشارة جراحة الأعصاب (Q11): <b id="val-q11" class="text-emerald-300">95.5%</b></label>
+                            <input type="range" min="10" max="100" step="0.1" value="95.5" oninput="updateAuditMetric('q11', this.value)" class="w-full accent-emerald-400">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقات العدادات الدائرية الفعلية (Flash Radial Gauges — Cycle One Actuals) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                    <!-- عداد المعرفة الفعلي -->
+                    <div class="med-screen rounded-2xl p-4 flex items-center gap-4">
+                        <svg class="w-20 h-20 flex-shrink-0 -rotate-90" viewBox="0 0 80 80">
+                            <circle cx="40" cy="40" r="32" fill="none" stroke="#162e4d" stroke-width="8"/>
+                            <circle id="gauge-k" cx="40" cy="40" r="32" fill="none" stroke="#00d2d3" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="44" class="transition-all duration-700"/>
+                        </svg>
+                        <div>
+                            <div class="text-xs text-slate-400">متوسط المعرفة (Knowledge • 10.2/13)</div>
+                            <div class="flex items-baseline gap-2">
+                                <span id="disp-k" class="text-2xl font-black font-mono-tech text-cyan-300">78.3%</span>
+                                <span class="text-xs text-emerald-400 font-mono-tech">vs 92% US</span>
+                            </div>
+                            <div id="gap-k" class="text-[11px] text-cyan-200 mt-0.5">جيد: 43.3% • متوسط: 53.7% • ضعيف: 3.0%</div>
+                        </div>
+                    </div>
+
+                    <!-- عداد المواقف الفعلي -->
+                    <div class="med-screen rounded-2xl p-4 flex items-center gap-4">
+                        <svg class="w-20 h-20 flex-shrink-0 -rotate-90" viewBox="0 0 80 80">
+                            <circle cx="40" cy="40" r="32" fill="none" stroke="#162e4d" stroke-width="8"/>
+                            <circle id="gauge-att" cx="40" cy="40" r="32" fill="none" stroke="#10ac84" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="50" class="transition-all duration-700"/>
+                        </svg>
+                        <div>
+                            <div class="text-xs text-slate-400">متوسط المواقف (Attitude • 3.75/5)</div>
+                            <div class="flex items-baseline gap-2">
+                                <span id="disp-att" class="text-2xl font-black font-mono-tech text-emerald-400">74.9%</span>
+                                <span class="text-xs text-emerald-300 font-mono-tech">α = 0.84</span>
+                            </div>
+                            <div id="gap-att" class="text-[11px] text-emerald-200 mt-0.5">نواب الطوارئ أعلى من العموميين (p=0.011)</div>
+                        </div>
+                    </div>
+
+                    <!-- عداد الممارسة الفعلي -->
+                    <div class="med-screen rounded-2xl p-4 flex items-center gap-4">
+                        <svg class="w-20 h-20 flex-shrink-0 -rotate-90" viewBox="0 0 80 80">
+                            <circle cx="40" cy="40" r="32" fill="none" stroke="#162e4d" stroke-width="8"/>
+                            <circle id="gauge-prac" cx="40" cy="40" r="32" fill="none" stroke="#ff9f43" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="63" class="transition-all duration-700"/>
+                        </svg>
+                        <div>
+                            <div class="text-xs text-slate-400">استجابات الممارسة (Practice P1 / P2)</div>
+                            <div class="flex items-baseline gap-2">
+                                <span id="disp-prac" class="text-2xl font-black font-mono-tech text-amber-400">68.7%</span>
+                                <span class="text-xs text-emerald-400 font-mono-tech">P2: 88.1%</span>
+                            </div>
+                            <div id="gap-prac" class="text-[11px] text-amber-200 mt-0.5">28.4% غير متأكد في P1 • 0% رفض في P2</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المقارنة البيانية التفصيلية + المعوقات الفعلية -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- مخطط الأعمدة المقارن: أم درمان العسكري (فعلي) مقابل المستشفى الأمريكي -->
+                    <div class="lg:col-span-7 med-screen rounded-2xl p-4 sm:p-5">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-4 border-b border-cyan-500/20 pb-2">
+                            <h3 class="font-bold text-white text-sm sm:text-base">مقارنة المعايير الفعلية (Table 12) vs US Level-1 Benchmark</h3>
+                            <div class="flex items-center gap-3 text-[11px]">
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-cyan-400 inline-block"></span> أم درمان (فعلي n=67)</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-400 inline-block"></span> المعيار الدولي / US</span>
+                            </div>
+                        </div>
+
+                        <div id="comparisonBars" class="space-y-3.5 text-xs sm:text-sm">
+                            <!-- تُرسم وتُحدث ديناميكياً عبر JS -->
+                        </div>
+                    </div>
+
+                    <!-- مخطط المعوقات الفعلية المرصودة (Table 8 — Perceived Barriers) -->
+                    <div class="lg:col-span-5 med-screen rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3 border-b border-cyan-500/20 pb-2">
+                                <h3 class="font-bold text-white text-sm sm:text-base">🚧 المعوقات الفعلية (Table 8 • n=67)</h3>
+                                <span class="text-[10px] font-mono-tech px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/40">89.6% مؤسسية</span>
+                            </div>
+                            <div class="space-y-3 text-xs">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-slate-200">نقص المعرفة أو التدريب (44 طبيباً)</span>
+                                        <span class="font-mono-tech text-rose-400 font-bold">65.7%</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-l from-rose-500 to-amber-500 rounded-full" style="width: 65.7%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-slate-200">غياب بروتوكول/نموذج موحد Proforma (40)</span>
+                                        <span class="font-mono-tech text-amber-400 font-bold">59.7%</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-l from-amber-500 to-yellow-400 rounded-full" style="width: 59.7%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-slate-200">توفر الأشعة المقطعية CT أو التأخير (37)</span>
+                                        <span class="font-mono-tech text-amber-300 font-bold">55.2%</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-l from-orange-400 to-amber-300 rounded-full" style="width: 55.2%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-slate-200">ضغط العمل والوقت (29)</span>
+                                        <span class="font-mono-tech text-cyan-300 font-bold">43.3%</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-l from-cyan-500 to-blue-400 rounded-full" style="width: 43.3%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-slate-200">صعوبة الوصول للإرشادات (18) • نقص الكوادر (15)</span>
+                                        <span class="font-mono-tech text-slate-300 font-bold">26.9% / 22.4%</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-l from-slate-400 to-cyan-500 rounded-full" style="width: 26.9%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- استنتاج إحصائي رئيسي من التقرير -->
+                        <div class="mt-4 p-3 rounded-xl bg-cyan-950/60 border border-cyan-400/35 text-xs leading-relaxed text-cyan-100">
+                            <b class="text-amber-300">🔬 استنتاج أوديت الدورة الأولى (n=67):</b><br>
+                            المعرفة بالأساسيات ممتازة (<b>96%</b>)، لكن الأداء يهبط عند <b>القرارات الحساسة للوقت (63%)</b> خصوصاً <span class="font-mono-tech text-rose-300">Q8 (41.8%)</span> و<span class="font-mono-tech text-rose-300">Q9 (43.3%)</span> و<span class="font-mono-tech text-amber-300">Q10 (52.2%)</span>. كما أن <b>89.6%</b> من العوائق مؤسسية وليست فردية، ولا يوجد ارتباط دال بين المعرفة والمواقف (<span class="font-mono-tech">ρ = 0.11</span>).
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- المشهد 5: التوصيات وخطة الدورة الثانية (Cycle Two Action Plan) -->
+            <!-- ========================================================= -->
+            <section id="scene-rec" class="scene">
+                <div class="mb-5">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-300">🎯 خطة العمل وأهداف الدورة الثانية (Cycle Two Action Plan)</h2>
+                    <p class="text-xs sm:text-sm text-slate-300">توصيات مبنية مباشرة على نتائج الدورة الأولى الفعلية في مستشفى أم درمان العسكري للطوارئ</p>
+                </div>
+
+                <!-- أهداف الدورة الثانية القابلة للقياس -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-5">
+                    <div class="bg-emerald-950/50 border border-emerald-400/45 rounded-2xl p-4 text-center">
+                        <div class="text-3xl font-black font-mono-tech text-emerald-300">&ge; 85%</div>
+                        <div class="text-sm font-extrabold text-white mt-1">هدف متوسط المعرفة</div>
+                        <div class="text-xs text-slate-300 mt-0.5">ورفع بنود الفجوة Q8–Q10 من (42–52%) إلى &ge; 75%</div>
+                    </div>
+                    <div class="bg-cyan-950/50 border border-cyan-400/45 rounded-2xl p-4 text-center">
+                        <div class="text-3xl font-black font-mono-tech text-cyan-300">&le; 30%</div>
+                        <div class="text-sm font-extrabold text-white mt-1">خفض عائق غياب الـ Proforma</div>
+                        <div class="text-xs text-slate-300 mt-0.5">تقليصه من 59.7% عبر اعتماد النموذج الموحد في الطوارئ</div>
+                    </div>
+                    <div class="bg-amber-950/50 border border-amber-400/45 rounded-2xl p-4 text-center">
+                        <div class="text-3xl font-black font-mono-tech text-amber-300">&ge; 70%</div>
+                        <div class="text-sm font-extrabold text-white mt-1">معدل الاستجابة والتدقيق</div>
+                        <div class="text-xs text-slate-300 mt-0.5">رفع مشاركة الأطباء العموميين (&ge;60%) + تدقيق ملفات الحالات</div>
+                    </div>
+                </div>
+
+                <!-- خارطة الطريق الزمنية التفاعلية (4 مراحل) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
+                    <div class="med-screen rounded-2xl p-4 border-t-4 border-t-cyan-400 hover:scale-[1.02] transition">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-2xl">🎓</span>
+                            <span class="text-[11px] font-mono-tech px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">أولوية 1</span>
+                        </div>
+                        <h3 class="font-extrabold text-white text-sm mb-1.5">1. تعليم موجّه بالحالات</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            ورش قصيرة مركزة على فجوات الدورة الأولى: التمييز بين <b>1ساعة/8ساعات</b>، <b>مضادات التخثر</b>، <b>TXA</b>، والتقييم خلال <b>15 دقيقة</b> مع أولوية للأطباء العموميين.
+                        </p>
+                    </div>
+
+                    <div class="med-screen rounded-2xl p-4 border-t-4 border-t-emerald-400 hover:scale-[1.02] transition">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-2xl">📋</span>
+                            <span class="text-[11px] font-mono-tech px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">أولوية 2</span>
+                        </div>
+                        <h3 class="font-extrabold text-white text-sm mb-1.5">2. نموذج TBI موحد (Proforma)</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            إدراج نموذج مطبوع ومعتمد لتقييم إصابات الرأس داخل غرف الطوارئ وملفات التنويم لسد فجوة التنفيذ (59.7%).
+                        </p>
+                    </div>
+
+                    <div class="med-screen rounded-2xl p-4 border-t-4 border-t-amber-400 hover:scale-[1.02] transition">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-2xl">⚡</span>
+                            <span class="text-[11px] font-mono-tech px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">أولوية 3</span>
+                        </div>
+                        <h3 class="font-extrabold text-white text-sm mb-1.5">3. مسار سريع مع الأشعة</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            تفعيل بروتوكول تواصل وتحديد أولويات مباشر مع قسم الأشعة لتوجيه جهاز CT للحالات الحرجة خلال ساعة وتقليل التأخير (55.2%).
+                        </p>
+                    </div>
+
+                    <div class="med-screen rounded-2xl p-4 border-t-4 border-t-rose-400 hover:scale-[1.02] transition">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-2xl">🔁</span>
+                            <span class="text-[11px] font-mono-tech px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">أولوية 4</span>
+                        </div>
+                        <h3 class="font-extrabold text-white text-sm mb-1.5">4. الدورة الثانية + تدقيق الملفات</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            إعادة المسح بنفس الأداة بعد 2–4 أشهر مع <b>تدقيق ملفات المرضى (Case-note Audit)</b> لقياس الالتزام الفعلي بمعايير S1–S9.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- النقاط الذهبية الحرجة (Golden Rules & Red Flags) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gradient-to-br from-rose-950/60 to-slate-900 border border-rose-500/40 rounded-2xl p-4 sm:p-5">
+                        <h3 class="font-extrabold text-rose-300 text-base mb-3 flex items-center gap-2">
+                            <span>🚨</span> منع الإصابة الدماغية الثانوية (Prevent Secondary Injury)
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                            <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span><b>تجنب نقص الأكسجين (Hypoxia):</b> حافظ على <span class="font-mono-tech text-cyan-300">SpO2 &ge; 94%</span>؛ نوبة نقص أكسجين واحدة تضاعف الوفيات!</span></li>
+                            <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span><b>حمض الترانيكساميك (TXA — S6):</b> يُعطى بأسرع وقت خلال <b>ساعتين</b> للمرضى ذوي <span class="font-mono-tech text-amber-300">GCS &le; 12</span> (قبل الأشعة عند الاستطباب).</span></li>
+                            <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span><b>تجنب هبوط الضغط:</b> حافظ على <span class="font-mono-tech text-cyan-300">SBP &ge; 100-110 mmHg</span> لضمان تروية الدماغ (CPP).</span></li>
+                            <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span><b>التنبيب المبكر:</b> أي مريض <span class="font-mono-tech text-amber-300">GCS &le; 8</span> يحتاج حماية مجرى الهواء فوراً مع تثبيت الرقبة.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-cyan-950/60 to-slate-900 border border-cyan-500/40 rounded-2xl p-4 sm:p-5">
+                        <h3 class="font-extrabold text-cyan-300 text-base mb-3 flex items-center gap-2">
+                            <span>📌</span> نقاط ذهبية للخروج والمراجع العلمية
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                            <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span><b>بطاقة الخروج (S9 — Discharge Advice):</b> لا يُخرج أي مريض TBI بدون تعليمات شفهية ومكتوبة للأهل حول علامات الخطر (نعاس شديد، تقيؤ متكرر، صداع متفاقم، تشنجات).</span></li>
+                            <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span><b>التقييم الأولي (S1):</b> يجب تقييم جميع حالات إصابات الرأس بواسطة كادر مدرّب خلال <b>15 دقيقة</b> من الوصول.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold">📚</span> <span class="text-xs text-slate-300"><b>المراجع:</b> NICE Guideline NG232 (2023) • HQIP Best Practice in Clinical Audit (2020) • WHO KAP Survey Guide (2008).</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- الشريط السفلي (Bottom Flash Control Bar) -->
+        <footer class="bg-[#06111e] border-t border-cyan-500/25 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="text-cyan-400 font-bold">OMDURMAN MILITARY EMERGENCY HOSPITAL</span>
+                <span>|</span>
+                <span>TBI Clinical Audit &amp; KAP Suite • Cycle One Actuals (n = 67)</span>
+            </div>
+            <div class="font-mono-tech text-[11px] text-cyan-300/80">
+                NICE NG232 (2023) • TBI WORKSHOP DEC 2026
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- المنطق البرمجي والتفاعلي (JavaScript + Tone.js Audio) -->
+    <!-- ========================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. محرك الصوت الكلاسيكي (Tone.js Flash Sound Effects)
+        // ---------------------------------------------------------
+        let soundEnabled = true;
+        let synth = null;
+
+        function initAudio() {
+            try {
+                if (!synth && window.Tone) {
+                    synth = new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.005, decay: 0.08, sustain: 0.02, release: 0.1 }
+                    }).toDestination();
+                }
+                if (window.Tone && Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+            } catch (e) {
+                console.warn('Audio init skipped:', e);
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!synth) return;
+                const now = Tone.now();
+                if (type === 'click') {
+                    synth.triggerAttackRelease('C5', '32n', now);
+                } else if (type === 'tab') {
+                    synth.triggerAttackRelease('E5', '32n', now);
+                    synth.triggerAttackRelease('G5', '32n', now + 0.05);
+                } else if (type === 'success') {
+                    synth.triggerAttackRelease('C5', '16n', now);
+                    synth.triggerAttackRelease('E5', '16n', now + 0.08);
+                    synth.triggerAttackRelease('G5', '8n', now + 0.16);
+                } else if (type === 'alert') {
+                    synth.triggerAttackRelease('A3', '16n', now);
+                    synth.triggerAttackRelease('F3', '8n', now + 0.1);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('soundText').textContent = soundEnabled ? 'الصوت: مفعل' : 'الصوت: صامت';
+            if (soundEnabled) playSound('click');
+        }
+
+        // ---------------------------------------------------------
+        // 2. التنقل بين المشاهد (Flash Scene Switcher)
+        // ---------------------------------------------------------
+        function switchScene(sceneId, btnEl) {
+            playSound('tab');
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(sceneId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active-tab'));
+            if (btnEl) btnEl.classList.add('active-tab');
+
+            if (sceneId === 'scene-audit') {
+                renderAuditCharts();
+            }
+        }
+
+        function goToTab(sceneId, tabIndex) {
+            const tabs = document.querySelectorAll('.nav-tab');
+            switchScene(sceneId, tabs[tabIndex]);
+        }
+
+        // ---------------------------------------------------------
+        // 3. حاسبة GCS التفاعلية (NICE NG232)
+        // ---------------------------------------------------------
+        const gcsState = { E: 4, V: 5, M: 6 };
+
+        function setGCS(domain, val, btn) {
+            playSound('click');
+            gcsState[domain] = val;
+
+            document.querySelectorAll(`.gcs-btn-${domain}`).forEach(b => b.classList.remove('active-tab'));
+            btn.classList.add('active-tab');
+
+            const total = gcsState.E + gcsState.V + gcsState.M;
+            document.getElementById('gcsScoreDisplay').textContent = total;
+
+            const badge = document.getElementById('gcsBadge');
+            const box = document.getElementById('gcsResultBox');
+            const title = document.getElementById('gcsActionTitle');
+            const desc = document.getElementById('gcsActionDesc');
+            const scoreEl = document.getElementById('gcsScoreDisplay');
+
+            if (total >= 13) {
+                badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50';
+                badge.textContent = `Mild TBI (${total}/15)`;
+                box.className = 'mt-4 p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40 flex items-center gap-4';
+                scoreEl.className = 'text-3xl font-black font-mono-tech text-emerald-400';
+                title.className = 'font-extrabold text-emerald-300';
+                title.textContent = 'إصابة خفيفة (Mild TBI: 13-15)';
+                desc.textContent = 'افحص عوامل الخطورة حسب NICE NG232 لتحديد الحاجة لـ CT، مع مراقبة عصبية منتظمة وإعطاء بطاقة التحذيرات عند الخروج.';
+            } else if (total >= 9) {
+                badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/50';
+                badge.textContent = `Moderate TBI (${total}/15)`;
+                box.className = 'mt-4 p-3.5 rounded-xl bg-amber-950/50 border border-amber-500/40 flex items-center gap-4';
+                scoreEl.className = 'text-3xl font-black font-mono-tech text-amber-400';
+                title.className = 'font-extrabold text-amber-300';
+                title.textContent = 'إصابة متوسطة (Moderate TBI: 9-12)';
+                desc.textContent = '⚠️ يستدعي إجراء CT Head خلال ساعة واحدة (S3)، إعطاء Tranexamic Acid خلال ساعتين (S6)، ومراقبة عصبية لصيقة.';
+            } else {
+                playSound('alert');
+                badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/25 text-rose-300 border border-rose-400/60 animate-pulse';
+                badge.textContent = `Severe TBI (${total}/15)`;
+                box.className = 'mt-4 p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/60 flex items-center gap-4';
+                scoreEl.className = 'text-3xl font-black font-mono-tech text-rose-400';
+                title.className = 'font-extrabold text-rose-300';
+                title.textContent = '🚨 إصابة شديدة حرجة (Severe TBI ≤ 8)';
+                desc.textContent = 'تنبيب رغامى فوري مع تثبيت الرقبة، إعطاء TXA خلال ساعتين، منع Hypoxia و Hypotension، أشعة CT خلال ساعة، وتفعيل جراحة الأعصاب فوراً!';
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 4. محرك قرار الأشعة المقطعية CT Head (NICE NG232)
+        // ---------------------------------------------------------
+        function evaluateCT() {
+            const urgentCount = document.querySelectorAll('.ct-1hr:checked').length;
+            const delayedCount = document.querySelectorAll('.ct-8hr:checked').length;
+
+            const banner = document.getElementById('ctDecisionBanner');
+            const title = document.getElementById('ctDecisionTitle');
+            const sub = document.getElementById('ctDecisionSub');
+            const clock = document.getElementById('ctClockBadge');
+
+            if (urgentCount > 0) {
+                playSound('alert');
+                banner.className = 'mt-4 p-4 rounded-xl bg-rose-950/70 border-2 border-rose-500 flex items-center justify-between gap-3 transition-all';
+                title.className = 'font-extrabold text-rose-300 text-sm sm:text-base';
+                title.textContent = '🚨 أشعة مقطعية عاجلة خلال ساعة واحدة!';
+                sub.textContent = 'معيار NICE NG232 (S3/S5): وجود عامل خطورة عالي أو مضادات تخثر بعد >8 ساعات يتطلب CT Head وتقريرها خلال ≤ 1 ساعة.';
+                clock.className = 'font-mono-tech font-black text-lg px-3 py-1.5 rounded-xl bg-rose-500 text-white shadow-lg whitespace-nowrap';
+                clock.textContent = '≤ 1 HR';
+            } else if (delayedCount > 0) {
+                playSound('click');
+                banner.className = 'mt-4 p-4 rounded-xl bg-amber-950/70 border-2 border-amber-400 flex items-center justify-between gap-3 transition-all';
+                title.className = 'font-extrabold text-amber-300 text-sm sm:text-base';
+                title.textContent = '⏱️ أشعة مقطعية خلال 8 ساعات من الإصابة';
+                sub.textContent = 'معيار NICE NG232 (S4/S5): يجب إجراء CT Head خلال 8 ساعات من وقت الإصابة (أو خلال ساعة إذا حضر المريض بعد 8 ساعات).';
+                clock.className = 'font-mono-tech font-black text-lg px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 shadow-lg whitespace-nowrap';
+                clock.textContent = '≤ 8 HRS';
+            } else {
+                playSound('click');
+                banner.className = 'mt-4 p-4 rounded-xl bg-slate-900/90 border-2 border-cyan-500/40 flex items-center justify-between gap-3 transition-all';
+                title.className = 'font-extrabold text-cyan-300 text-sm sm:text-base';
+                title.textContent = '✅ لا توجد مؤشرات فورية لـ CT';
+                sub.textContent = 'راقب المريض وأعطه بطاقة التحذيرات المكتوبة (Head Injury Advice) عند الخروج.';
+                clock.className = 'font-mono-tech font-black text-lg px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 whitespace-nowrap';
+                clock.textContent = 'OBS';
+            }
+        }
+
+        function resetCTChecks() {
+            document.querySelectorAll('.ct-1hr, .ct-8hr').forEach(cb => cb.checked = false);
+            evaluateCT();
+        }
+
+        // ---------------------------------------------------------
+        // 5. محاكي الطوارئ التفاعلي (4 مراحل)
+        // ---------------------------------------------------------
+        const simSteps = [
+            {
+                q: 'وصل المريض للتو بعد حادث دراجة نارية، GCS 11/15، الأكسجين 88%، وهناك تقيؤ مرتين. ما هي أول خطوة فورية تقوم بها؟',
+                options: [
+                    { text: 'إرساله فوراً لقسم الأشعة المقطعية قبل تثبيت حالته', correct: false, fb: '❌ خطأ خطير! لا يُنقل مريض غير مستقر أو يعاني من نقص أكسجين (SpO2 88%) للأشعة قبل تأمين ABCDE.' },
+                    { text: 'تأمين مجرى الهواء + تثبيت الرقبة (C-Spine) + أكسجين عالي التدفق لرفع SpO2 ≥ 94%', correct: true, fb: '✅ ممتاز! القاعدة الذهبية في ATLS و NICE NG232 هي تثبيت ABCDE ومنع نقص الأكسجين (Secondary Brain Injury) أولاً.' },
+                    { text: 'إعطاء مسكن قوي ومراقبته لمدة 4 ساعات في الانتظار', correct: false, fb: '❌ خطأ! المريض يعاني من Hypoxia و Moderate TBI ويحتاج تدخلاً فورياً.' },
+                    { text: 'طلب أشعة سينية عادية للجمجمة (Skull X-ray)', correct: false, fb: '❌ خطأ! أشعة الجمجمة العادية لا تغني عن CT ولا تُستخدم لاستبعاد النزيف الدماغي في NICE NG232.' }
+                ],
+                vitalsAfter: { gcs: '11/15 (E3 V3 M5)', spo2: '97% ✅', bp: '108/68 mmHg' }
+            },
+            {
+                q: 'استقر الأكسجين عند 97%. المريض لديه GCS 11/15 والحادث وقع قبل 45 دقيقة. ما القرار الصحيح بخصوص CT Head و Tranexamic Acid (TXA) وفق NICE NG232؟',
+                options: [
+                    { text: 'CT خلال 8 ساعات ولا داعي لـ TXA إلا بعد ظهور نتيجة الأشعة', correct: false, fb: '❌ خطأ! GCS ≤ 12 يستدعي CT خلال ساعة وإعطاء TXA خلال ساعتين قبل انتظار الأشعة.' },
+                    { text: 'إعطاء Tranexamic Acid (TXA) فوراً (خلال ≤ ساعتين من الإصابة) + طلب CT Head عاجلة خلال ≤ ساعة', correct: true, fb: '✅ إجابة مثالية 100%! (معيار S3 و S6 — أحد أهم الفجوات التي كشفتها الدورة الأولى بنسبة 52.2% فقط!)' },
+                    { text: 'إعطاء TXA فقط بعد استشارة جراحة المخ والأعصاب بعد 4 ساعات', correct: false, fb: '❌ خطأ! فعالية TXA تعتمد على إعطائه بأسرع وقت خلال أول ساعتين من الإصابة (NG232 1.3.17).' },
+                    { text: 'الانتظار ساعتين لإعادة تقييم GCS قبل طلب الأشعة', correct: false, fb: '❌ خطأ! الانتظار ساعتين يخص GCS 13–14، أما GCS ≤ 12 فيتطلب CT خلال ساعة واحدة مباشرة.' }
+                ],
+                vitalsAfter: { gcs: '9/15 ⬇️ (يتدهور)', spo2: '96% ✅', bp: '145/90 mmHg' }
+            },
+            {
+                q: 'أثناء التجهيز، انخفض وعي المريض فجأة إلى GCS 7/15 مع توسع في الحدقة اليمنى! ما هو الإجراء الحاسم الآن؟',
+                options: [
+                    { text: 'التنبيب الرغامي الفوري (Intubation) وحماية مجرى الهواء مع استدعاء جراحة المخ والأعصاب', correct: true, fb: '✅ تصرف بطولي ومنقذ للحياة! GCS ≤ 8 يستدعي التنبيب الفوري مع تجنب هبوط الضغط ونقص الأكسجين، وتفعيل جراحة الأعصاب فوراً.' },
+                    { text: 'إعطاء سوائل سكرية (Dextrose 5%) فقط والانتظار', correct: false, fb: '❌ خطأ! السوائل ناقصة التوتر (Hypotonic) تزيد الوذمة الدماغية، والمريض يحتاج حماية مجرى الهواء فوراً.' },
+                    { text: 'الانتظار 30 دقيقة للتأكد هل سيتحسن الوعي أم لا', correct: false, fb: '❌ خطأ قاتل! توسع الحدقة مع هبوط GCS علامة ارتفاع شديد بضغط الدماغ وانفتاق وشيك.' },
+                    { text: 'إعطاء خافض ضغط قوي لتنزيل الضغط إلى 90/60', correct: false, fb: '❌ خطأ! ارتفاع الضغط هنا قد يكون استجابة كوشينغ (Cushing reflex) للحفاظ على تروية الدماغ؛ خفضه بعنف يسبب إقفاراً دماغياً.' }
+                ],
+                vitalsAfter: { gcs: '7T (Intubated)', spo2: '99% ✅', bp: '125/75 mmHg' }
+            },
+            {
+                q: 'أظهرت الأشعة المقطعية وجود نزيف فوق الجافية (Epidural Hematoma) مع انزياح الخط الناصف (Midline shift). ما الخطوة النهائية؟',
+                options: [
+                    { text: 'تحويل المريض لجناح الباطنية للمتابعة التحفظية', correct: false, fb: '❌ خطأ! النزيف فوق الجافية مع انزياح الخط الناصف حالة جراحية طارئة.' },
+                    { text: 'التنسيق الفوري لتدخل جراحة المخ والأعصاب (Evacuation) مع الحفاظ على التروية والأكسجة ورفع الرأس 30°', correct: true, fb: '✅ ممتاز! التدخل الجراحي العاجل مع الحفاظ على استقرار الوظائف الحيوية يمنح المريض أفضل فرصة للتعافي الكامل.' },
+                    { text: 'إيقاف الأكسجين وإزالة أنبوب التنبيب', correct: false, fb: '❌ خطأ! يجب الحفاظ على التنبيب والتهوية المضبوطة حتى انتهاء العملية واستقرار الحالة.' },
+                    { text: 'إعادة الأشعة المقطعية بعد 12 ساعة قبل اتخاذ قرار', correct: false, fb: '❌ خطأ! الوقت هنا يساوي الدماغ (Time is Brain) ولا مجال للتأخير.' }
+                ],
+                vitalsAfter: { gcs: 'OR Ready ✅', spo2: '99% ✅', bp: '120/75 mmHg' }
+            }
+        ];
+
+        let currentSimIdx = 0;
+        let simScoreVal = 0;
+        let simAnswered = false;
+
+        function loadSimStep() {
+            const step = simSteps[currentSimIdx];
+            simAnswered = false;
+            document.getElementById('simStepBadge').textContent = `المرحلة ${currentSimIdx + 1} من ${simSteps.length}`;
+            document.getElementById('simProgressBar').style.width = `${((currentSimIdx + 1) / simSteps.length) * 100}%`;
+            document.getElementById('simQuestion').textContent = step.q;
+
+            const optsContainer = document.getElementById('simOptions');
+            optsContainer.innerHTML = '';
+            step.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'flash-btn p-3.5 rounded-xl text-right text-xs sm:text-sm font-semibold text-white leading-relaxed';
+                btn.innerHTML = `<span class="inline-block w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 text-center leading-6 ml-2 font-mono-tech">${i + 1}</span> ${opt.text}`;
+                btn.onclick = () => selectSimOption(opt, btn);
+                optsContainer.appendChild(btn);
+            });
+
+            document.getElementById('simFeedback').classList.add('hidden');
+            document.getElementById('simNextBtn').classList.add('hidden');
+        }
+
+        function selectSimOption(opt, btn) {
+            if (simAnswered) return;
+            simAnswered = true;
+
+            const fbBox = document.getElementById('simFeedback');
+            fbBox.classList.remove('hidden');
+
+            if (opt.correct) {
+                playSound('success');
+                simScoreVal += 100;
+                document.getElementById('simScore').textContent = simScoreVal;
+                btn.style.borderColor = '#10ac84';
+                btn.style.background = 'linear-gradient(180deg, #10ac84, #0a6e54)';
+                fbBox.className = 'mt-4 p-4 rounded-xl border border-emerald-400/60 bg-emerald-950/60 text-emerald-200 text-sm leading-relaxed';
+            } else {
+                playSound('alert');
+                btn.style.borderColor = '#ee5253';
+                btn.style.background = 'linear-gradient(180deg, #ee5253, #9e2a2b)';
+                fbBox.className = 'mt-4 p-4 rounded-xl border border-rose-400/60 bg-rose-950/60 text-rose-200 text-sm leading-relaxed';
+            }
+            fbBox.textContent = opt.fb;
+
+            const v = simSteps[currentSimIdx].vitalsAfter;
+            document.getElementById('simVitalsGCS').textContent = v.gcs;
+            document.getElementById('simVitalsSpO2').textContent = v.spo2;
+            document.getElementById('simVitalsBP').textContent = v.bp;
+
+            const nextBtn = document.getElementById('simNextBtn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = currentSimIdx < simSteps.length - 1 ? 'الانتقال للمرحلة التالية ⬅️' : 'عرض النتيجة النهائية 🏆';
+        }
+
+        function nextSimStep() {
+            playSound('click');
+            if (currentSimIdx < simSteps.length - 1) {
+                currentSimIdx++;
+                loadSimStep();
+            } else {
+                const rating = simScoreVal === 400 ? 'أداء استشاري عالمي! 🌟' : simScoreVal >= 300 ? 'أداء ممتاز جداً 👏' : 'تحتاج لمراجعة بروتوكول NICE NG232 📚';
+                document.getElementById('simQuestion').textContent = `🏆 انتهت المحاكاة! نتيجتك: ${simScoreVal} من 400 — ${rating}`;
+                document.getElementById('simOptions').innerHTML = `
+                    <div class="col-span-full p-4 rounded-xl bg-slate-900/90 border border-cyan-500/30 text-sm text-slate-200 leading-relaxed">
+                        لقد أتممت سيناريو إدارة إصابة الرأس الحرجة بنجاح. تذكّر دائماً: <b>تأمين ABCDE أولاً</b>، تطبيق <b>قاعدة الساعة الواحدة لـ CT وإعطاء TXA خلال ساعتين لـ GCS ≤ 12</b>، والتدخل السريع عند <b>انخفاض GCS أو توسع الحدقة</b>.
+                    </div>
+                `;
+                document.getElementById('simFeedback').classList.add('hidden');
+                document.getElementById('simNextBtn').classList.add('hidden');
+            }
+        }
+
+        function resetSim() {
+            playSound('click');
+            currentSimIdx = 0;
+            simScoreVal = 0;
+            document.getElementById('simScore').textContent = '0';
+            document.getElementById('simVitalsGCS').textContent = '11/15 (E3 V3 M5)';
+            document.getElementById('simVitalsSpO2').textContent = '88% ⚠️';
+            document.getElementById('simVitalsBP').textContent = '105/65 mmHg';
+            loadSimStep();
+        }
+
+        // ---------------------------------------------------------
+        // 6. البيانات الفعلية لأوديت الدورة الأولى (n = 67) والمقارنة الدولية
+        // ---------------------------------------------------------
+        const CYCLE_ONE_ACTUALS = {
+            k: 78.3,    // Mean Knowledge Score (10.2/13, 95% CI 75.1–81.5)
+            att: 74.9,  // Mean Attitude Score (3.75/5, α = 0.84)
+            prac: 68.7, // Practice Closing Item P1 ("Yes")
+            q13: 71.6,  // S1: Assessment within 15 min (Q13)
+            q8: 41.8,   // S4: Age 68 + LOC -> 8-hr CT (Q8)
+            q9: 43.3,   // S5: Anticoagulant presenting at 10h (Q9)
+            q10: 52.2,  // S6: Tranexamic Acid in GCS 11 (Q10)
+            q11: 95.5   // S8: Neurosurgical discussion (Q11)
+        };
+
+        const auditData = { ...CYCLE_ONE_ACTUALS };
+
+        const usBenchmark = {
+            k: 92.0,
+            att: 95.0,
+            prac: 90.0,
+            q13: 95.0,
+            q8: 90.0,
+            q9: 95.0,
+            q10: 90.0,
+            q11: 96.0
+        };
+
+        function toggleEditor() {
+            playSound('click');
+            document.getElementById('auditEditorPanel').classList.toggle('hidden');
+        }
+
+        function updateAuditMetric(key, val) {
+            auditData[key] = parseFloat(val);
+            document.getElementById(`val-${key}`).textContent = `${parseFloat(val).toFixed(1)}%`;
+            renderAuditCharts();
+        }
+
+        function resetAuditDefaults() {
+            playSound('click');
+            Object.keys(CYCLE_ONE_ACTUALS).forEach(k => {
+                auditData[k] = CYCLE_ONE_ACTUALS[k];
+                const labelEl = document.getElementById(`val-${k}`);
+                if (labelEl) labelEl.textContent = `${CYCLE_ONE_ACTUALS[k].toFixed(1)}%`;
+            });
+            const keys = ['k', 'att', 'prac', 'q8', 'q9', 'q10', 'q13', 'q11'];
+            document.querySelectorAll('#auditEditorPanel input[type="range"]').forEach((inp, idx) => {
+                if (keys[idx]) inp.value = CYCLE_ONE_ACTUALS[keys[idx]];
+            });
+            renderAuditCharts();
+        }
+
+        function renderAuditCharts() {
+            const setGauge = (id, pct) => {
+                const el = document.getElementById(id);
+                if (el) el.style.strokeDashoffset = 201 - (201 * pct / 100);
+            };
+            setGauge('gauge-k', auditData.k);
+            setGauge('gauge-att', auditData.att);
+            setGauge('gauge-prac', auditData.prac);
+
+            document.getElementById('disp-k').textContent = `${auditData.k.toFixed(1)}%`;
+            document.getElementById('disp-att').textContent = `${auditData.att.toFixed(1)}%`;
+            document.getElementById('disp-prac').textContent = `${auditData.prac.toFixed(1)}%`;
+
+            const metrics = [
+                { label: 'متوسط المعرفة العامة (Mean Knowledge • 10.2/13)', local: auditData.k, us: usBenchmark.k },
+                { label: 'S1: التقييم بواسطة كادر مدرّب خلال 15 دقيقة (Q13)', local: auditData.q13, us: usBenchmark.q13 },
+                { label: 'S4: أشعة 8 ساعات — عمر ≥ 65 مع فقدان وعي (Q8 ⚠️)', local: auditData.q8, us: usBenchmark.q8 },
+                { label: 'S5: مسار مضادات التخثر للحضور بعد 10 ساعات (Q9 ⚠️)', local: auditData.q9, us: usBenchmark.q9 },
+                { label: 'S6: إعطاء Tranexamic Acid لـ GCS ≤ 12 خلال ساعتين (Q10 ⚠️)', local: auditData.q10, us: usBenchmark.q10 },
+                { label: 'S8: استشارة جراحة المخ والأعصاب للغيبوبة المستمرة (Q11 ✅)', local: auditData.q11, us: usBenchmark.q11 }
+            ];
+
+            const container = document.getElementById('comparisonBars');
+            container.innerHTML = '';
+
+            metrics.forEach(m => {
+                const diff = (m.local - m.us).toFixed(1);
+                const diffColor = parseFloat(diff) >= -10 ? 'text-emerald-300' : parseFloat(diff) >= -25 ? 'text-amber-300' : 'text-rose-400';
+                const barGradient = m.local < 60
+                    ? 'from-rose-500 to-amber-500'
+                    : m.local < 80
+                        ? 'from-cyan-400 to-blue-500'
+                        : 'from-emerald-400 to-cyan-400';
+
+                const row = document.createElement('div');
+                row.innerHTML = `
+                    <div class="flex justify-between items-center mb-1 gap-2">
+                        <span class="font-bold text-slate-200 text-xs">${m.label}</span>
+                        <span class="font-mono-tech text-[11px] font-bold ${diffColor} whitespace-nowrap">${diff}%</span>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="w-16 text-[10px] text-cyan-300 font-bold">أم درمان</span>
+                            <div class="flex-1 h-3 bg-slate-800/90 rounded-full overflow-hidden">
+                                <div class="bar-animate h-full bg-gradient-to-l ${barGradient} rounded-full" style="width: ${m.local}%;"></div>
+                            </div>
+                            <span class="w-11 text-left font-mono-tech text-xs font-bold text-cyan-300">${m.local.toFixed(1)}%</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-16 text-[10px] text-emerald-300 font-bold">US Level-1</span>
+                            <div class="flex-1 h-2 bg-slate-800/90 rounded-full overflow-hidden">
+                                <div class="bar-animate h-full bg-gradient-to-l from-emerald-400 to-teal-500 rounded-full opacity-80" style="width: ${m.us}%;"></div>
+                            </div>
+                            <span class="w-11 text-left font-mono-tech text-xs font-bold text-emerald-300">${m.us.toFixed(0)}%</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // ---------------------------------------------------------
+        // 7. إدارة صفحة الدخول الترحيبية (Show Once Preference)
+        // ---------------------------------------------------------
+        const LANDING_STORAGE_KEY = 'tbi_academy_skip_landing_dec2026';
+
+        function enterAcademy() {
+            playSound('success');
+            const skipBox = document.getElementById('dontShowLandingAgain');
+            try {
+                if (skipBox && skipBox.checked) {
+                    localStorage.setItem(LANDING_STORAGE_KEY, 'true');
+                } else {
+                    localStorage.removeItem(LANDING_STORAGE_KEY);
+                }
+            } catch (e) {}
+            const overlay = document.getElementById('landingOverlay');
+            if (overlay) {
+                overlay.classList.add('hidden-landing');
+                setTimeout(() => { overlay.style.display = 'none'; }, 450);
+            }
+        }
+
+        function openLandingPage() {
+            playSound('tab');
+            const overlay = document.getElementById('landingOverlay');
+            if (overlay) {
+                overlay.style.display = 'flex';
+                requestAnimationFrame(() => {
+                    overlay.classList.remove('hidden-landing');
+                });
+            }
+        }
+
+        function checkLandingPreference() {
+            let skip = false;
+            try {
+                skip = localStorage.getItem(LANDING_STORAGE_KEY) === 'true';
+            } catch (e) {
+                skip = false;
+            }
+            const overlay = document.getElementById('landingOverlay');
+            const skipBox = document.getElementById('dontShowLandingAgain');
+            if (skipBox) skipBox.checked = skip;
+            if (skip && overlay) {
+                overlay.classList.add('hidden-landing');
+                overlay.style.display = 'none';
+            }
+        }
+
+        window.onload = function() {
+            checkLandingPreference();
+            loadSimStep();
+            renderAuditCharts();
+        };
+    </script>
+</body>
+</html>
