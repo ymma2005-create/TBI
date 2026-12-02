@@ -1,0 +1,41 @@
+name: TBI Gallery image approval
+description: Submit an educational image for owner review before it can appear in the public gallery.
+title: "[Gallery review] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Review workflow:** submissions are visible in this public repository. The image will not appear in the app gallery unless the repository owner approves it and adds it to the published gallery.
+        
+        **Do not upload patient photographs, identifiable information, clinical records, or material you do not have permission to share.**
+  - type: input
+    id: image_title
+    attributes:
+      label: Image title
+      description: Short title for the gallery card.
+      placeholder: "Example: CT head — acute subdural haematoma"
+    validations:
+      required: true
+  - type: textarea
+    id: caption
+    attributes:
+      label: Caption and educational context
+      description: Include a brief caption and source/permission details. Do not include patient details.
+      placeholder: "What should learners notice? Add a public reference or confirm you own the image."
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Privacy and permission
+      options:
+        - label: This image contains no identifiable patient information, and I have permission to share it publicly.
+          required: true
+  - type: textarea
+    id: image_upload
+    attributes:
+      label: Attach the image
+      description: Drag the image into this field or use the attachment control. GitHub issue attachments are public while this issue is visible.
+      placeholder: "Attach one image file here."
+    validations:
+      required: true
