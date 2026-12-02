@@ -230,6 +230,12 @@
         .contact-honeypot { position:absolute!important; left:-10000px!important; width:1px!important; height:1px!important; overflow:hidden!important; }
         @media (max-width:640px) { .contact-fab { right:12px; bottom:12px; padding:10px 14px; } [dir="rtl"] .contact-fab { right:auto; left:12px; } }
 
+    
+        .beta-status { max-width:60rem; margin-inline:auto; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.55rem .85rem; padding:.7rem 1rem; border-radius:1rem; border:1px solid rgba(245,196,81,.58); background:linear-gradient(120deg,rgba(245,196,81,.12),rgba(12,29,49,.92),rgba(245,196,81,.08)); box-shadow:inset 0 1px rgba(255,255,255,.07),0 7px 20px rgba(0,0,0,.18); color:#f2e8ce; font-size:.78rem; }
+        .beta-status .beta-label { border-radius:999px; padding:.28rem .72rem; color:#ffe08a; border:1px solid rgba(245,196,81,.45); background:rgba(245,196,81,.12); font-weight:900; }
+        .collaboration-note { max-width:54rem; margin:1rem auto 0; display:flex; align-items:center; justify-content:center; gap:.7rem; padding:.7rem 1rem; border-inline-start:3px solid #d8aa47; border-radius:.8rem; background:rgba(10,24,41,.72); color:#e8edf3; text-align:center; }
+        .gallery-caption { min-height:1.4em; margin-top:.45rem; padding:.15rem .35rem; text-align:center; font-size:.82rem; line-height:1.4; color:#e2e8f0; }
+
     </style>
 </head>
 <body class="p-2 sm:p-4 md:p-6 flex flex-col items-center justify-center">
@@ -274,11 +280,10 @@
                 <p class="text-xs sm:text-sm text-cyan-200/90 font-semibold">
                     مستشفى أم درمان العسكري للطوارئ • نتائج الأوديت ومعيار <span class="font-mono-tech text-emerald-300">NICE NG232 (2023)</span>
                 </p>
-                        <div class="mt-3 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-slate-900/70 px-3 py-2 text-xs" role="status">
-                            <span class="rounded-full bg-cyan-400/15 px-2 py-1 font-extrabold text-cyan-200">إصدار تجريبي | Beta Version</span>
-                            <span class="text-slate-300">واجهة عربية وإنجليزية | Arabic &amp; English</span>
-                            <span class="text-slate-500">•</span>
-                            <span class="text-amber-200">🚧 محتوى ورشة TBI قريباً | TBI Workshop Content Coming Soon</span>
+                        <div class="beta-status mt-3" role="status" aria-label="Beta version information">
+                            <span class="beta-label">إصدار تجريبي | Beta Version</span>
+                            <span>واجهة عربية وإنجليزية | Arabic &amp; English</span>
+                            <span>🚧 محتوى ورشة TBI قريباً | TBI Workshop Content Coming Soon</span>
                         </div>
             </div>
 
@@ -465,12 +470,18 @@
                         <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
                             مرحباً بك في البرنامج التفاعلي لتقييم المعرفة والمواقف والممارسات (<span class="font-mono-tech text-cyan-300">KAP Audit — Cycle One</span>) وفق إرشادات <span class="font-mono-tech font-bold text-amber-300">NICE NG232 (2023)</span>. استكشف البروتوكول السريري، جرّب محاكي الطوارئ، وراجع نتائج الأوديت التفصيلية في قسم النتائج المخصص.
                         </p>
+                        <div class="collaboration-note" aria-label="Academic collaboration">
+                            <span class="text-xl" aria-hidden="true">🤝</span>
+                            <div>
+                                <div class="font-bold text-amber-100">هذا البرنامج ثمرة تعاون بين أقسام جراحة المخ والأعصاب والعناية المركزة والطوارئ.</div>
+                                <div class="text-xs text-slate-300 mt-1">Developed through collaboration between Neurosurgery, Intensive Care, and Emergency Departments.</div>
+                            </div>
+                        </div>
 
-                        <div class="mt-3 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-slate-900/70 px-3 py-2 text-xs" role="status">
-                            <span class="rounded-full bg-cyan-400/15 px-2 py-1 font-extrabold text-cyan-200">إصدار تجريبي | Beta Version</span>
-                            <span class="text-slate-300">واجهة عربية وإنجليزية | Arabic &amp; English</span>
-                            <span class="text-slate-500">•</span>
-                            <span class="text-amber-200">🚧 محتوى ورشة TBI قريباً | TBI Workshop Content Coming Soon</span>
+                        <div class="beta-status mt-3" role="status" aria-label="Beta version information">
+                            <span class="beta-label">إصدار تجريبي | Beta Version</span>
+                            <span>واجهة عربية وإنجليزية | Arabic &amp; English</span>
+                            <span>🚧 محتوى ورشة TBI قريباً | TBI Workshop Content Coming Soon</span>
                         </div>
 
                         <!-- بطاقات الدخول السريع للأقسام -->
@@ -1157,15 +1168,10 @@
                     <p class="text-sm text-slate-300 mt-1">عارض صور للتعليم والمراجعة • Educational photo viewer</p></div>
                     <a href="https://github.com/ymma2005-create/TBI/issues/new?template=gallery-image.yml" target="_blank" rel="noopener" class="flash-btn px-4 py-2 rounded-xl text-sm font-bold text-white">＋ طلب إضافة صورة للمراجعة</a>
                 </div>
-                <div class="rounded-xl border border-amber-400/30 bg-amber-950/20 p-3 text-xs text-amber-100 mb-4">
-                    الصور المرسلة تظهر في GitHub للمراجعة فقط، ولا تدخل المعرض إلا بعد موافقتك وإضافتها للنسخة المنشورة. لا ترفع صور مرضى أو أي بيانات تعريفية/سرية. | Submissions are public on GitHub; only owner-approved images are added to the gallery.
-                </div>
                 <div id="galleryGrid" class="protected-gallery grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
-                <div id="galleryEmpty" class="med-screen rounded-2xl p-8 text-center text-slate-300">
-                    <div class="text-5xl mb-3">📷</div><div class="font-extrabold">لا توجد صور منشورة بعد | No approved photos yet</div>
-                    <p class="text-xs mt-2">بعد اعتماد الصور، تُضاف إلى المعرض وتظهر هنا. After approval, gallery images appear here.</p>
+                <div id="galleryEmpty" class="med-screen rounded-2xl p-8 text-center text-slate-300" aria-label="Gallery">
+                    <div class="text-5xl" aria-hidden="true">📷</div>
                 </div>
-                <p class="text-[11px] text-slate-400 mt-4">حماية العرض: تعطيل النقر الأيمن والسحب وروابط التنزيل مع علامة مائية. هذه قيود واجهة فقط؛ لا يمكن منع لقطات الشاشة أو استخراج الصورة من متصفح المستخدم.</p>
             </section>
 
             <div id="galleryModal" class="gallery-modal" role="dialog" aria-modal="true" aria-label="عارض الصور">
@@ -1719,9 +1725,11 @@
             grid.replaceChildren();
             empty.style.display = approvedGalleryImages.length ? 'none' : 'block';
             approvedGalleryImages.forEach((item, index) => {
+                const figure = document.createElement('figure');
+                figure.className = 'm-0';
                 const button = document.createElement('button');
                 button.type = 'button';
-                button.className = 'relative overflow-hidden rounded-xl border border-slate-600 bg-slate-900 aspect-square text-start';
+                button.className = 'relative block w-full overflow-hidden rounded-xl border border-slate-600 bg-slate-900 aspect-square text-start';
                 button.setAttribute('aria-label', (item.caption || 'TBI education image') + ' — open');
                 const img = document.createElement('img');
                 img.src = item.src; img.alt = item.caption || 'TBI education image';
@@ -1732,7 +1740,11 @@
                 watermark.textContent = 'TBI APP • EDUCATIONAL USE';
                 button.append(img, watermark);
                 button.onclick = () => openGalleryPhoto(index);
-                grid.append(button);
+                const caption = document.createElement('figcaption');
+                caption.className = 'gallery-caption';
+                caption.textContent = item.caption || '';
+                figure.append(button, caption);
+                grid.append(figure);
             });
         }
         function openGalleryPhoto(index) {
