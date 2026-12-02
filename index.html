@@ -200,6 +200,22 @@
             transform: translateY(4px);
             box-shadow: 0 2px 0 #004547, 0 6px 15px rgba(0, 210, 211, 0.4);
         }
+    
+        /* TBI visual pathways and protected gallery */
+        .algorithm-card { background:linear-gradient(160deg,rgba(14,35,59,.96),rgba(7,17,31,.98)); border:1px solid rgba(148,163,184,.22); border-radius:18px; overflow:hidden; }
+        .algorithm-svg { width:100%; height:auto; display:block; }
+        .algorithm-svg text { font-family:'Cairo',sans-serif; fill:#f1f5f9; font-weight:700; }
+        .algorithm-svg .box { fill:#132b45; stroke:#5d829f; stroke-width:2; }
+        .algorithm-svg .amber { fill:#392d17; stroke:#f5b942; stroke-width:2; }
+        .algorithm-svg .red { fill:#3c1d2a; stroke:#fb7185; stroke-width:2; }
+        .algorithm-svg .green { fill:#12372e; stroke:#34d399; stroke-width:2; }
+        .algorithm-svg .arrow { stroke:#cbd5e1; stroke-width:3; fill:none; marker-end:url(#arrowhead); }
+        .protected-gallery img { -webkit-user-drag:none; user-select:none; -webkit-touch-callout:none; }
+        .gallery-watermark { position:absolute; inset:auto 0 12px; text-align:center; color:rgba(255,255,255,.68); font-size:12px; font-weight:800; text-shadow:0 1px 4px #000; pointer-events:none; }
+        .gallery-modal { position:fixed; inset:0; z-index:100; background:rgba(2,8,18,.94); display:none; align-items:center; justify-content:center; padding:18px; }
+        .gallery-modal.open { display:flex; }
+        .gallery-modal img { max-width:min(94vw,1100px); max-height:82vh; object-fit:contain; user-select:none; -webkit-user-drag:none; }
+
     </style>
 </head>
 <body class="p-2 sm:p-4 md:p-6 flex flex-col items-center justify-center">
@@ -406,6 +422,12 @@
             </button>
             <button onclick="switchScene('scene-rec', this)" class="nav-tab flash-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
                 <span>🎯</span> <span>التوصيات والنقاط الذهبية</span>
+            </button>
+            <button onclick="switchScene('scene-algorithms', this)" class="nav-tab flash-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                <span>🧭</span> <span>خوارزميات TBI</span><small class="hidden sm:inline text-slate-300">Algorithms</small>
+            </button>
+            <button onclick="switchScene('scene-gallery', this)" class="nav-tab flash-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                <span>🖼️</span> <span>المعرض</span><small class="hidden sm:inline text-slate-300">Gallery</small>
             </button>
         </nav>
 
@@ -1048,6 +1070,101 @@
                 </div>
             </section>
 
+            <!-- TBI Algorithms: visual bedside pathways -->
+            <section id="scene-algorithms" class="scene">
+                <div class="mb-5">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-amber-300">🧭 خوارزميات إصابات الدماغ الرضّية | TBI Algorithms</h2>
+                    <p class="text-sm text-slate-300 mt-1">مسارات بصرية للبالغين • Adult pathways • مبنية على NICE NG232 (2023)</p>
+                    <div class="mt-3 p-3 rounded-xl border border-amber-400/30 bg-amber-950/20 text-xs text-amber-100">أداة تعليمية مساعدة؛ لا تستبدل التقييم السريري أو بروتوكول الإحالة المحلي. حدّد العمر والسياق السريري قبل تطبيق أي مسار.</div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <article class="algorithm-card p-4">
+                        <h3 class="text-lg font-extrabold text-emerald-300 mb-3">١ | التقييم والإنعاش الأولي · First look</h3>
+                        <svg class="algorithm-svg" viewBox="0 0 700 500" role="img" aria-label="Initial TBI assessment and stabilization pathway">
+                            <defs><marker id="arrowhead" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#cbd5e1"/></marker></defs>
+                            <rect class="box" x="145" y="18" width="410" height="66" rx="16"/><text x="350" y="48" text-anchor="middle" font-size="23">إصابة رأس مشتبهة | Suspected head injury</text><text x="350" y="73" text-anchor="middle" font-size="16">ABCDE + حماية العمود الرقبي عند الاستطباب</text>
+                            <path class="arrow" d="M350 85 V112"/>
+                            <rect class="amber" x="110" y="116" width="480" height="78" rx="16"/><text x="350" y="148" text-anchor="middle" font-size="22">استقرار فوري | Stabilise first</text><text x="350" y="176" text-anchor="middle" font-size="17">أكسجة وتهوية • منع نقص الضغط • ضبط النزف</text>
+                            <path class="arrow" d="M350 195 V220"/>
+                            <rect class="box" x="95" y="224" width="510" height="82" rx="16"/><text x="350" y="257" text-anchor="middle" font-size="22">GCS + الحدقتان + العلامات البؤرية</text><text x="350" y="286" text-anchor="middle" font-size="17">GCS, pupils, focal signs • افحص سكر الدم</text>
+                            <path class="arrow" d="M350 307 V333"/>
+                            <rect class="red" x="45" y="337" width="290" height="94" rx="16"/><text x="190" y="372" text-anchor="middle" font-size="20">GCS ≤ 8 أو مجرى هوائي مهدد</text><text x="190" y="400" text-anchor="middle" font-size="16">مجرى هوائي متقدم بواسطة خبير</text><text x="190" y="422" text-anchor="middle" font-size="15">Airway expertise + resuscitation</text>
+                            <rect class="green" x="365" y="337" width="290" height="94" rx="16"/><text x="510" y="372" text-anchor="middle" font-size="20">أعد التقييم وابحث عن CT</text><text x="510" y="400" text-anchor="middle" font-size="16">حدّد عوامل الخطورة والعمر</text><text x="510" y="422" text-anchor="middle" font-size="15">Reassess • use CT criteria</text>
+                            <text x="350" y="478" text-anchor="middle" font-size="15" fill="#cbd5e1">لا تؤخر الإنعاش اللازم من أجل التصوير</text>
+                        </svg>
+                    </article>
+                    <article class="algorithm-card p-4">
+                        <h3 class="text-lg font-extrabold text-amber-300 mb-3">٢ | اختيار CT للرأس — العمر ١٦+ · CT decision</h3>
+                        <div class="rounded-xl bg-rose-950/35 border border-rose-400/30 p-3 mb-3">
+                            <div class="font-extrabold text-rose-200">CT خلال ساعة إذا وُجد أيٌّ من الآتي | Within 1 hour</div>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-2 text-sm text-slate-100">
+                                <li>• GCS ≤12 عند التقييم الأول</li><li>• GCS &lt;15 بعد ساعتين</li>
+                                <li>• كسر مفتوح/منخسف مشتبه</li><li>• علامة كسر قاعدة الجمجمة</li>
+                                <li>• تشنج بعد الإصابة</li><li>• عجز عصبي بؤري</li><li>• أكثر من نوبة قيء واحدة</li>
+                            </ul>
+                        </div>
+                        <div class="rounded-xl bg-amber-950/30 border border-amber-400/30 p-3">
+                            <div class="font-extrabold text-amber-200">إذا حدث فقد وعي أو فقد ذاكرة: CT خلال ٨ ساعات</div>
+                            <p class="text-xs text-slate-300 mt-1">أو خلال ساعة عند الحضور بعد أكثر من ٨ ساعات، إذا وُجد: عمر ≥65، اضطراب نزف/تخثر، آلية خطرة، أو فقد ذاكرة رجعي &gt;30 دقيقة.</p>
+                        </div>
+                        <div class="mt-3 rounded-xl bg-slate-900/75 p-3 text-sm text-slate-200">مضادات التخثر/مضادات الصفيحات (عدا الأسبرين منفرداً): فكّر في CT خلال ٨ ساعات، أو خلال ساعة إذا تأخر الحضور &gt;٨ ساعات. استخدم تقديرك السريري والبروتوكول المحلي.</div>
+                        <a class="inline-flex mt-3 text-xs text-cyan-200 underline" href="https://www.nice.org.uk/guidance/ng232/chapter/recommendations" target="_blank" rel="noopener">المصدر والتفاصيل الكاملة | NICE NG232</a>
+                    </article>
+                    <article class="algorithm-card p-4">
+                        <h3 class="text-lg font-extrabold text-rose-300 mb-3">٣ | تدهور عصبي أو آفة جراحية · Escalate</h3>
+                        <svg class="algorithm-svg" viewBox="0 0 700 400" role="img" aria-label="Neurological deterioration escalation pathway">
+                            <defs><marker id="arrowhead2" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#cbd5e1"/></marker></defs>
+                            <rect class="box" x="120" y="18" width="460" height="70" rx="16"/><text x="350" y="48" text-anchor="middle" font-size="22">تدهور GCS / حدقة / عجز بؤري</text><text x="350" y="74" text-anchor="middle" font-size="16">Falling GCS • pupil change • focal deficit</text>
+                            <path stroke="#cbd5e1" stroke-width="3" fill="none" marker-end="url(#arrowhead2)" d="M350 89 V120"/>
+                            <rect class="amber" x="105" y="124" width="490" height="82" rx="16"/><text x="350" y="157" text-anchor="middle" font-size="22">أعد ABCDE وGCS فوراً • عالج نقص الأكسجة/الضغط</text><text x="350" y="185" text-anchor="middle" font-size="16">Repeat exam • correct reversible threats • urgent CT if indicated</text>
+                            <path stroke="#cbd5e1" stroke-width="3" fill="none" marker-end="url(#arrowhead2)" d="M350 208 V238"/>
+                            <rect class="red" x="55" y="242" width="590" height="100" rx="16"/><text x="350" y="275" text-anchor="middle" font-size="21">ناقش فوراً مع جراحة الأعصاب إذا:</text><text x="350" y="304" text-anchor="middle" font-size="16">آفة تصوير جراحية • غيبوبة مستمرة GCS ≤8 بعد الإنعاش • تدهور GCS</text><text x="350" y="328" text-anchor="middle" font-size="16">عجز بؤري متفاقم • تشنج دون تعافٍ • إصابة نافذة أو تسرب CSF</text>
+                            <text x="350" y="380" text-anchor="middle" font-size="15">قرار العملية بعد تقييم جراحة الأعصاب والتصوير والبروتوكول المحلي</text>
+                        </svg>
+                    </article>
+                    <article class="algorithm-card p-4 flex flex-col justify-center">
+                        <h3 class="text-lg font-extrabold text-sky-300 mb-3">نقاط أمان | Safety checks</h3>
+                        <ul class="space-y-2 text-sm text-slate-100">
+                            <li>✓ وثّق GCS بمكوّناته، الحدقتين، الوقت، والأدوية المؤثرة.</li>
+                            <li>✓ افحص السكر وابحث عن أسباب قابلة للعكس لتغير الوعي.</li>
+                            <li>✓ لا تُسقط معايير الأطفال على البالغين؛ خوارزمية CT أعلاه لمن هم ١٦ سنة فأكثر.</li>
+                            <li>✓ عند غياب CT أو جراحة الأعصاب: ثبّت المريض وابدأ تنسيق النقل مبكراً حسب الإمكانات المحلية.</li>
+                            <li>✓ كل تدهور يستلزم إعادة تقييم عاجلة؛ لا تنتظر اكتمال القائمة إذا كان المريض غير مستقر.</li>
+                        </ul>
+                        <p class="text-[11px] text-slate-400 mt-4 border-t border-slate-700 pt-3">Reference: NICE NG232, Recommendations 1.4.6–1.4.16 and 1.5.8–1.5.13 (2023). Local neurosurgical criteria take precedence for operative decisions.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Protected photo gallery and approval submission -->
+            <section id="scene-gallery" class="scene">
+                <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                    <div><h2 class="text-xl sm:text-2xl font-extrabold text-sky-300">🖼️ معرض الصور | TBI Gallery</h2>
+                    <p class="text-sm text-slate-300 mt-1">عارض صور للتعليم والمراجعة • Educational photo viewer</p></div>
+                    <a href="https://github.com/ymma2005-create/TBI/issues/new?template=gallery-image.yml" target="_blank" rel="noopener" class="flash-btn px-4 py-2 rounded-xl text-sm font-bold text-white">＋ طلب إضافة صورة للمراجعة</a>
+                </div>
+                <div class="rounded-xl border border-amber-400/30 bg-amber-950/20 p-3 text-xs text-amber-100 mb-4">
+                    الصور المرسلة تظهر في GitHub للمراجعة فقط، ولا تدخل المعرض إلا بعد موافقتك وإضافتها للنسخة المنشورة. لا ترفع صور مرضى أو أي بيانات تعريفية/سرية. | Submissions are public on GitHub; only owner-approved images are added to the gallery.
+                </div>
+                <div id="galleryGrid" class="protected-gallery grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+                <div id="galleryEmpty" class="med-screen rounded-2xl p-8 text-center text-slate-300">
+                    <div class="text-5xl mb-3">📷</div><div class="font-extrabold">لا توجد صور منشورة بعد | No approved photos yet</div>
+                    <p class="text-xs mt-2">بعد اعتماد الصور، تُضاف إلى المعرض وتظهر هنا. After approval, gallery images appear here.</p>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-4">حماية العرض: تعطيل النقر الأيمن والسحب وروابط التنزيل مع علامة مائية. هذه قيود واجهة فقط؛ لا يمكن منع لقطات الشاشة أو استخراج الصورة من متصفح المستخدم.</p>
+            </section>
+
+            <div id="galleryModal" class="gallery-modal" role="dialog" aria-modal="true" aria-label="عارض الصور">
+                <button type="button" onclick="closeGalleryPhoto()" class="absolute top-4 end-4 flash-btn rounded-full px-4 py-2 text-white" aria-label="إغلاق">✕</button>
+                <button type="button" onclick="stepGallery(-1)" class="absolute start-3 sm:start-8 flash-btn rounded-full px-4 py-3 text-white" aria-label="الصورة السابقة">‹</button>
+                <figure class="relative m-0 text-center">
+                    <img id="galleryModalImage" alt="" draggable="false">
+                    <figcaption id="galleryModalCaption" class="text-white mt-3"></figcaption>
+                    <div class="gallery-watermark">TBI APP • EDUCATIONAL USE</div>
+                </figure>
+                <button type="button" onclick="stepGallery(1)" class="absolute end-3 sm:end-8 flash-btn rounded-full px-4 py-3 text-white" aria-label="الصورة التالية">›</button>
+            </div>
+
         </main>
 
         <!-- الشريط السفلي (Bottom Flash Control Bar) -->
@@ -1531,7 +1648,70 @@
             checkLandingPreference();
             loadSimStep();
             renderAuditCharts();
+            renderGallery();
         };
+
+        // Approved gallery assets are published here only after owner review.
+        const approvedGalleryImages = [];
+        let galleryIndex = 0;
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            const empty = document.getElementById('galleryEmpty');
+            if (!grid || !empty) return;
+            grid.replaceChildren();
+            empty.style.display = approvedGalleryImages.length ? 'none' : 'block';
+            approvedGalleryImages.forEach((item, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'relative overflow-hidden rounded-xl border border-slate-600 bg-slate-900 aspect-square text-start';
+                button.setAttribute('aria-label', (item.caption || 'TBI education image') + ' — open');
+                const img = document.createElement('img');
+                img.src = item.src; img.alt = item.caption || 'TBI education image';
+                img.loading = 'lazy'; img.draggable = false;
+                img.className = 'w-full h-full object-cover pointer-events-none';
+                const watermark = document.createElement('span');
+                watermark.className = 'absolute bottom-2 inset-x-1 text-center text-[10px] font-bold text-white/80 drop-shadow';
+                watermark.textContent = 'TBI APP • EDUCATIONAL USE';
+                button.append(img, watermark);
+                button.onclick = () => openGalleryPhoto(index);
+                grid.append(button);
+            });
+        }
+        function openGalleryPhoto(index) {
+            if (!approvedGalleryImages.length) return;
+            galleryIndex = index;
+            const item = approvedGalleryImages[galleryIndex];
+            const img = document.getElementById('galleryModalImage');
+            img.src = item.src; img.alt = item.caption || 'TBI education image';
+            document.getElementById('galleryModalCaption').textContent = item.caption || '';
+            document.getElementById('galleryModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeGalleryPhoto() {
+            document.getElementById('galleryModal').classList.remove('open');
+            document.getElementById('galleryModalImage').removeAttribute('src');
+            document.body.style.overflow = '';
+        }
+        function stepGallery(delta) {
+            if (!approvedGalleryImages.length) return;
+            openGalleryPhoto((galleryIndex + delta + approvedGalleryImages.length) % approvedGalleryImages.length);
+        }
+        document.addEventListener('contextmenu', event => {
+            if (event.target.closest('.protected-gallery, #galleryModal')) event.preventDefault();
+        });
+        document.addEventListener('dragstart', event => {
+            if (event.target.closest('.protected-gallery, #galleryModal')) event.preventDefault();
+        });
+        document.addEventListener('keydown', event => {
+            if (!document.getElementById('galleryModal').classList.contains('open')) return;
+            if (event.key === 'Escape') closeGalleryPhoto();
+            if (event.key === 'ArrowRight') stepGallery(-1);
+            if (event.key === 'ArrowLeft') stepGallery(1);
+        });
+        document.getElementById('galleryModal').addEventListener('click', event => {
+            if (event.target.id === 'galleryModal') closeGalleryPhoto();
+        });
+
     </script>
 </body>
 </html>
